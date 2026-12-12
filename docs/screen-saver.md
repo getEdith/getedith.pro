@@ -19,13 +19,14 @@ It starts after the idle minutes in Screen Saver settings (10 by default, 1 to 1
 - the microphone or a camera is in use,
 - Presenter is on, for example while it detects screen sharing or a meeting (without Presenter, Edith does not detect screen sharing),
 - a full screen app is in front, unless Wait while a full screen app is in front is off,
-- battery saver is on, the screen is locked or the display sleeps.
+- battery saver is on, the screen is locked or the display sleeps,
+- Lights Out's night screen shows: Lights Out owns idle at night, so the screen saver waits until it ends.
 
-Start now on the Home widget, Preview full screen, the shortcut (Control-Option-Command-S by default, changeable in Screen Saver settings) and `ed screen-saver start` show it at once, even while an app keeps the display awake, a call is on, Presenter is on or a full screen app is in front, but not while the screen is locked, the display sleeps or battery saver is on. The press that started it and anything in the first second are ignored.
+Start now on the Home widget, Preview full screen, the shortcut (Control-Option-Command-S by default, changeable in Screen Saver settings) and `ed screen-saver start` show it at once, even while an app keeps the display awake, a call is on, Presenter is on or a full screen app is in front, but not while the screen is locked, the display sleeps or battery saver is on. When Lights Out's night screen shows, starting it by hand ends Lights Out first, which puts the sound and brightness back, and then shows the screen saver. The press that started it and anything in the first second are ignored.
 
 ## When it ends
 
-Any key, click or scroll, or moving the mouse more than a few points, fades it out, and the idle timer starts again. It ends at once, without a fade, when the display sleeps or the screen locks, and it fades out when battery saver turns on, or when Presenter turns on while it started by itself.
+Any key, click or scroll, or moving the mouse more than a few points, fades it out, and the idle timer starts again. It ends at once, without a fade, when the display sleeps or the screen locks, and it fades out when battery saver turns on, when Lights Out turns on, or when Presenter turns on while it started by itself.
 
 ## What it costs
 
