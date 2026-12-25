@@ -54,6 +54,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed invoke`](./invoke/README.md) | Sending JSON to an enabled extension |
 | [Keystroke Highlight](./keystroke-highlight/README.md) | Showing key presses on screen for demos and recordings |
 | [Dock Peek](./dock-peek/README.md) | Window previews for the Dock: listing, showing and arranging an app's windows through `ed invoke` |
+| [Menu Bar Peek](./menu-bar-peek/README.md) | Readouts under hovered menu bar icons: listing icons, showing a readout and playback through `ed invoke` |
 | [Screen Ink](./screen-ink/README.md) | Zoom, drawing, spotlight and break timer for talks through `ed invoke` |
 | [Pin Window](./pin-window/README.md) | Always on top and Crop and lock: pinning windows and regions of windows, and moving, fading and closing pins through `ed invoke` |
 | [`ed lid-awake`](./lid-awake/README.md) | Closed-lid sessions, battery auto-pause and live state |
@@ -113,7 +114,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [Viewer](./viewer/README.md) | Opening files, playback and document controls, inspecting and preparing media, subtitles, tables, playlists and recent files |
 | [`ed screen-saver`](./screen-saver/README.md) | An idle screen drawn by Edith: listing scenes, starting or stopping it, the scene and the idle minutes |
 | [`ed lights-out`](./lights-out/README.md) | A dim night screen that mutes the Mac: turning it on or off, the style and what turns it on by itself |
-| [`ed windows`](./windows/README.md) | Window switching: listing windows in recent order and focusing one by id |
+| [`ed windows`](./windows/README.md) | Window switching: listing windows and tabs in recent order, searching them, and focusing or closing one by id |
 | [`ed tile`](./tile/README.md) | Window tiling: tiling the front window, zones, arranging every window, workspaces and app rules |
 | [App Behavior](./app-behavior/README.md) | Per-app quitting, Command Q protection, the green button, Dock clicks, fixed Spaces order and grabbing windows |
 | [`ed pet`](./pet/README.md) | A small animated pet beside the notch: listing pets, picking one, playing a mood and moving it |
