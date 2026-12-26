@@ -26,11 +26,13 @@ Options:
 | --- | --- | --- | --- |
 | `--set` | `key=value`, repeatable | tool defaults | One setting. Keys and allowed values come from `ed studio info`. Percentages accept `40%` or `0.4`, ranges accept `0:05-0:12`, and toggles accept `true` or `false`. |
 | `--output-dir` | folder | next to each input | Save every result in this folder instead. |
-| `--json` | flag | off | Emits `tool`, `outputs` (path, kind, bytes), `inputBytes`, `outputBytes`, `notes` and `failures`. |
+| `--json` | flag | off | Emits `tool`, `outputs` (path, kind, bytes), `inputBytes`, `outputBytes`, `notes`, `failures` and `unfinished`. |
 
 Exit codes follow [the conventions](../conventions.md): 2 for a bad setting or a
 file the tool cannot take, 3 for a missing file or tool, 4 when an engine such
-as FFmpeg is missing.
+as FFmpeg is missing. `pdf.redact` exits with 1 when the file was saved but still
+needs a look: a word was not found, or a page has pictures that can't be
+searched. `unfinished` lists what to check.
 
 Examples:
 
