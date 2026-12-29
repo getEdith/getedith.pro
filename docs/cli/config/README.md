@@ -281,7 +281,7 @@ not here cannot be set, and `import` skips it.
 | `musicShuffling` | bool | `false` | standard | Play the folder in a random order. |
 | `musicFavourites` | stringList | none | shared | Relative paths of favourited tracks. |
 | `musicDownloadKind` | string: `audio`, `video` | `audio` | shared | Default format for downloads. |
-| `musicBackup` | bool | none | shared | Include the music folder in the iCloud backup. |
+| `musicBackup` | bool | none | shared | Include the music folder in the Edith Cloud backup. |
 
 ### `calendar`
 
@@ -317,7 +317,7 @@ not here cannot be set, and `import` skips it.
 | `clipboardSaveFiles` | bool | none | shared | Capture copied files. |
 | `clipboardSaveImages` | bool | none | shared | Capture copied images. |
 | `clipboardSaveText` | bool | none | shared | Capture copied text. |
-| `clipboardBackup` | bool | none | shared | Include clipboard history in the iCloud backup. |
+| `clipboardBackup` | bool | none | shared | Include clipboard history in the Edith Cloud backup. |
 | `clipboardWindowPositionX` | number | none | shared | Last clipboard panel x position. |
 | `clipboardWindowPositionY` | number | none | shared | Last clipboard panel y position. |
 
@@ -421,10 +421,10 @@ Every installed tool that can show notch activity also gets `<tool>ShowInNotch` 
 
 | Key | Type | Default | Scope | What it controls |
 | --- | --- | --- | --- | --- |
-| `icloudBackup` | bool | `true` | shared | Master switch for the iCloud backup. |
-| `backupSettings` | bool | none | shared | Back up settings to iCloud. |
-| `backupUsage` | bool | none | shared | Back up usage history to iCloud. |
-| `backupLimits` | bool | none | shared | Back up limit history to iCloud. |
+| `icloudBackup` | bool | `true` | shared | Master switch for the Edith Cloud backup. |
+| `backupSettings` | bool | none | shared | Back up settings to Edith Cloud. |
+| `backupUsage` | bool | none | shared | Back up usage history to Edith Cloud. |
+| `backupLimits` | bool | none | shared | Back up limit history to Edith Cloud. |
 | `lastBackupAt` | number | none | shared, read only | Unix timestamp of the last settings backup. |
 | `lastMusicBackupAt` | number | none | shared, read only | Unix timestamp of the last music backup. |
 | `lastClipboardBackupAt` | number | none | shared, read only | Unix timestamp of the last clipboard backup. |

@@ -119,7 +119,7 @@ The backend requires online license checks even while the native host has a
 valid offline entitlement. Scheduled background work waits for a successful
 current license check before starting. Keep the licensed host connected to run
 scheduled work; an already admitted job can finish. Deploy the website
-`license/authorize` endpoint before rebuilding the host, extension and backend.
+`LicenseService/Authorize` endpoint before rebuilding the host, extension and backend.
 Authorization checks are retained as website abuse evidence; cached local
 requests and private memory contents are not sent as central usage telemetry.
 
@@ -143,7 +143,7 @@ proxy or receive those requests.
 ## Data, backup and deletion
 
 The selected host owns the memory. The container volumes hold PostgreSQL data,
-models and the plain-file vault. Edith's iCloud backup does not copy the Memory
+models and the plain-file vault. Edith Cloud backup does not copy the Memory
 database or vault.
 
 Settings provides these separate controls:

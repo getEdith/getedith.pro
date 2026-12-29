@@ -120,6 +120,9 @@ waits on you exits 0.
 | `--answer <text>` | Answer a question. For a form with a single field, fills in that field |
 | `--field <name>=<value>` | Fill in one field of a form and send it. Repeat it for each field. The value is read as the form expects: `true` or `false` for a yes/no field, a number for a number field, a comma-separated list for a list field, and text otherwise |
 
+`respond` works from the command line, not through MCP, so an agent has no tool to
+approve its own requests.
+
 Pass one of `--allow`, `--deny`, `--answer` or `--field`. Fields you leave out keep the form's defaults. `ed crew thread requests <id>` shows a form's fields.
 
 ## `queue` verbs

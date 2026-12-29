@@ -1,6 +1,6 @@
 # `ed attention restore`
 
-Restores the attention library from iCloud.
+Restores the attention library from Edith Cloud.
 
 [`ed attention`](./README.md)
 

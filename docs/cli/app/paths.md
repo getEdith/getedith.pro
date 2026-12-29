@@ -6,7 +6,7 @@ Lists the filesystem destinations that Edith exposes in its UI.
 ed app paths [--json]
 ```
 
-The ids are `app-data`, `icloud`, `data`, `refresh-log`, and `music`. Plain
+The ids are `app-data`, `cloud`, `data`, `refresh-log`, and `music`. Plain
 output shows each id, whether it exists, and its absolute path. JSON is an array
 whose rows have `id`, `label`, `path`, and `exists`.
 

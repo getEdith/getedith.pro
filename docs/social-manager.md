@@ -160,7 +160,7 @@ that identifier and its session. Edith does not collect or save a separate copy
 of website passwords. Websites decide when sessions expire or require sign-in.
 
 Profile lists and browser sessions are local to this Mac and are not included in
-Edith's iCloud settings backup. The extension's enablement preference is backed
+Edith's settings backup. The extension's enablement preference is backed
 up. Development builds use their own app identity and account list.
 
 From an account card's menu, **Clear login session** closes that account and

@@ -4,7 +4,7 @@ set -euo pipefail
 readonly bundle_identifier="com.pulkit.edith"
 readonly expected_team="PUWDA36B2R"
 readonly appcast_url="https://getedith.pro/api/v1/appcast.xml"
-readonly download_link_url="https://getedith.pro/api/v1/license/download-token"
+readonly download_link_url="https://getedith.pro/api/cloud/rpc/edith.license.v1.LicenseService/CreateDownloadToken"
 readonly file_prefix="https://getedith.pro/files/"
 readonly support_root="$HOME/Library/Application Support/Edith"
 readonly backups_dir="$support_root/backups"

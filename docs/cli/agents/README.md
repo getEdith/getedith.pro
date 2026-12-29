@@ -26,6 +26,8 @@ to the `herdr` CLI, not to the Edith window.
 | `ed agents defaults` | The model, effort and fast mode every launch uses |
 | `ed agents defaults set <kind>` | Change those launch defaults for one kind |
 | `ed agents send <pane> <message>` | Type a message now, when the agent finishes, or at a time |
+| `ed agents read <pane>` | What the agent's terminal shows, with colors |
+| `ed agents keys <pane> <key>...` | Press keys, or type text without Return, after `--yes` |
 | `ed agents hooks` | Messages waiting for an agent to finish |
 | `ed agents layout` | Tabs, saved layouts, and agent terminals in the Edith window |
 | `ed agents select` | Show one tab in the Edith window |
@@ -56,6 +58,8 @@ do not need that window.
 - [`ed agents models`](./models.md)
 - [`ed agents defaults`](./defaults.md)
 - [`ed agents send`](./send.md)
+- [`ed agents read`](./read.md)
+- [`ed agents keys`](./keys.md)
 - [`ed agents hooks`](./hooks.md)
 - [`ed agents layout`](./layout.md)
 - [`ed agents layout save`](./layout-save.md)
@@ -82,8 +86,8 @@ do not need that window.
 | --- | --- |
 | 0 | The listing printed, including when Herdr is missing or no panes are live |
 | 2 | The command line was wrong: an unknown flag, `command` with no pane, or `defaults set` with options the model cannot take |
-| 3 | `--machine` named no configured machine, `command` named no pane, or `models` / `defaults set` named a kind with no launch options |
-| 1 | `send` named one pane and Herdr did not take the message |
+| 3 | `--machine` named no configured machine, `command`, `read` or `keys` named no pane, or `models` / `defaults set` named a kind with no launch options |
+| 1 | `send` named one pane and Herdr did not take the message, or `read` or `keys` got an error from Herdr |
 | 4 | `send --when-finished` or `hooks` could not reach the background agent, or `background` could not run a session under launchd |
 
 Listing never exits 1 or 4. A down SSH machine is an error string on

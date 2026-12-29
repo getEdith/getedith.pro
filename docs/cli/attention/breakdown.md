@@ -21,7 +21,7 @@ ed attention breakdown [--by <dimension>] [--range <window>] [--from <date>] [--
   GitHub issue or pull request title.
 
 The default range is `today` and the default limit is 25 rows. Pass `--limit 0`
-for every row the summary keeps, at most 80 per dimension. `--from` and `--to`
+for every row. `--from` and `--to`
 together replace `--range`. Both are `yyyy-MM-dd`, and `--to` is inclusive.
 `--csv` prints `key,durationSeconds,interactions` and cannot be combined with
 `--json`.

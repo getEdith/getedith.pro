@@ -1,6 +1,6 @@
 # `ed attention backup`
 
-Uploads the attention library to iCloud.
+Uploads the attention library to Edith Cloud.
 
 [`ed attention`](./README.md)
 
