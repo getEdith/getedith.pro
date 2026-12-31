@@ -1,6 +1,6 @@
 # `ed machines services restart`
 
-Restarts one unit.
+Restarts one systemd service (a unit) on a machine.
 
 ```
 ed machines services restart <machine> <unit> [--json]

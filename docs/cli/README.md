@@ -95,7 +95,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed shelf`](./shelf/README.md) | Files parked on the Shelf |
 | [`ed cleaner`](./cleaner/README.md) | Scanning and reclaiming disk space |
 | [`ed brew`](./brew/README.md) | Searching and managing Homebrew formulae and casks |
-| [`ed http`](./http/README.md) | Saved HTTP requests: listing, sending, running a collection, and converting curl commands |
+| [`ed http`](./http/README.md) | Saved HTTP requests: listing, sending, running a collection, and importing from Postman, Insomnia, Bruno, OpenAPI, HAR and curl |
 | [`ed cursors`](./cursors/README.md) | Cursor themes: listing packs, applying one, and restoring the macOS pointers |
 | [`ed voice`](./voice/README.md) | On-device dictation: status, history, vocabulary, language, and transcribing a file |
 | [`ed launchd`](./launchd/README.md) | Background items in Running Apps: launch agents, daemons and cron jobs, their logs, and controlling your own agents |

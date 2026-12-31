@@ -18,16 +18,30 @@ exits 0. `list` is an alias for `ls`.
 
 ## `--json` shape
 
-A top-level object with `hosts` and `agents`. Host keys are `agentsEngine`, `error`,
-`id`, `local` and `name`. Agent keys are `command`, `cwd`, `id`, `kind`,
-`local`, `machine`, `machineName`, `pane`, `session`, `status`, `title` and
-`workspace`. Object keys are sorted. `error` is `null` when the host answered.
+A top-level object with `hosts`, `agents`, `spaces` and `stopped`. Host keys are `agentsEngine`, `error`,
+`id`, `local` and `name`. Agent keys are `accountID`, `command`,
+`continuesIn`, `cwd`, `id`, `kind`, `local`, `machine`, `machineName`, `pane`,
+`restartable`, `session`, `snoozed`, `snoozedUntil`, `snoozedUntilFinished`,
+`status`, `terminal`, `title` and `workspace`. Object keys are sorted. `error` is `null` when the host answered.
+
+`agents` and `spaces` follow the order of the sidebar on the Agents page. A space
+is `<machine id>|<title>`, and agents without a workspace are in `Unassigned`.
+`snoozedUntil` is `null` when the agent is awake, or sleeps until it finishes or
+until you wake it. `terminal` is true for a plain terminal. `accountID` is the Claude account Edith started the agent with,
+or `null`. `continuesIn` lists the agent kinds that can take over the conversation,
+as `--kind` of [`ed agents restart`](./restart.md).
+
+`stopped` lists agents that ran when their machine or Herdr stopped, with `id`,
+`kind`, `machine`, `machineName`, `title` and `workspace`. Start them again with
+[`ed agents restore`](./restore.md).
 
 ```json
 {
   "agents": [
     {
+      "accountID": null,
       "command": "ssh -tt devbox-wired -- herdr --session default agent attach w3:p1N",
+      "continuesIn": ["Claude Code", "Codex"],
       "cwd": "/srv/app",
       "id": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE|default|w3:p1N",
       "kind": "OpenCode",
@@ -35,7 +49,11 @@ A top-level object with `hosts` and `agents`. Host keys are `agentsEngine`, `err
       "machine": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
       "machineName": "Devbox",
       "pane": "w3:p1N",
+      "restartable": true,
       "session": "default",
+      "snoozed": false,
+      "snoozedUntil": null,
+      "snoozedUntilFinished": false,
       "status": "working",
       "title": "Build the board",
       "workspace": "storefront"
@@ -49,7 +67,8 @@ A top-level object with `hosts` and `agents`. Host keys are `agentsEngine`, `err
       "local": true,
       "name": "This Mac"
     }
-  ]
+  ],
+  "spaces": ["AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE|storefront"]
 }
 ```
 

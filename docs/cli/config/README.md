@@ -1,7 +1,7 @@
 # `ed config`
 
 Every preference the Edith UI writes is a key in the same defaults the app
-reads, and `ed config` is that surface from the command line: 342 settings in 39
+reads, and `ed config` is that surface from the command line: 341 settings in 39
 groups, each with a type, a default, a scope and a one-line summary. Reach for
 it when you want to know what a switch in Settings is actually called, flip one
 without opening the window, or move a whole setup to another Mac.
@@ -281,7 +281,6 @@ not here cannot be set, and `import` skips it.
 | `musicShuffling` | bool | `false` | standard | Play the folder in a random order. |
 | `musicFavourites` | stringList | none | shared | Relative paths of favourited tracks. |
 | `musicDownloadKind` | string: `audio`, `video` | `audio` | shared | Default format for downloads. |
-| `musicBackup` | bool | none | shared | Include the music folder in the Edith Cloud backup. |
 
 ### `calendar`
 
@@ -421,12 +420,10 @@ Every installed tool that can show notch activity also gets `<tool>ShowInNotch` 
 
 | Key | Type | Default | Scope | What it controls |
 | --- | --- | --- | --- | --- |
-| `icloudBackup` | bool | `true` | shared | Master switch for the Edith Cloud backup. |
 | `backupSettings` | bool | none | shared | Back up settings to Edith Cloud. |
 | `backupUsage` | bool | none | shared | Back up usage history to Edith Cloud. |
 | `backupLimits` | bool | none | shared | Back up limit history to Edith Cloud. |
 | `lastBackupAt` | number | none | shared, read only | Unix timestamp of the last settings backup. |
-| `lastMusicBackupAt` | number | none | shared, read only | Unix timestamp of the last music backup. |
 | `lastClipboardBackupAt` | number | none | shared, read only | Unix timestamp of the last clipboard backup. |
 
 ### `permissions`
@@ -487,9 +484,8 @@ what has actually been decided.
 
 **`--changed` compares against registered defaults too.** A setting counts as
 changed when it has a stored value that differs from any default registered at
-launch. Four keys are registered that way, `icloudBackup`,
-`completionsAutoRefresh`, `musicCrossfadeEnabled` and `musicCrossfadeSeconds`,
-so storing the registered value on one of them leaves it out of `--changed` and
+launch. Three keys are registered that way, `completionsAutoRefresh`,
+`musicCrossfadeEnabled` and `musicCrossfadeSeconds`, so storing the registered value on one of them leaves it out of `--changed` and
 out of `export`, which is what you want: it is not a change.
 
 **Two settings cannot be written from here at all.** `cleanerCategoryDefaults`

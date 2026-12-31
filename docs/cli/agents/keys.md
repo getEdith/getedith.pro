@@ -11,7 +11,7 @@ ed agents keys <pane> [<key>...] [--text <text>] [--machine <name>] [--session <
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `<pane>` | a pane id such as `w3:p1N` | required | The agent to type into. Terminals are refused, as in `ed agents send` |
+| `<pane>` | a pane id such as `w3:p1N` | required | The agent or plain terminal to type into |
 | `<key>...` | see below | none | Keys to press, in order |
 | `--text <text>` | one line without control characters | unset | Text to type before the keys. Write `--text=-x` when it starts with a dash |
 | `--machine <name>` | machine name, alias, UUID, unique prefix, or `local` | all hosts | Only this Mac, or only one SSH machine |
@@ -67,7 +67,7 @@ the failure were already sent.
 | --- | --- |
 | 0 | The keys were sent, or the plan was printed |
 | 1 | Herdr returned an error |
-| 2 | An unknown key, nothing to send, text with a line break or control character, or a terminal pane |
+| 2 | An unknown key, nothing to send, text with a line break or control character |
 | 3 | No such pane, more than one match, or `--machine` named no configured machine |
 
 ## Where to go next

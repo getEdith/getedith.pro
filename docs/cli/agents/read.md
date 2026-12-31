@@ -11,7 +11,7 @@ ed agents read <pane> [--lines <n>] [--after <revision>] [--machine <name>] [--s
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `<pane>` | a pane id such as `w3:p1N` | required | The agent to read. Terminals are refused, as in `ed agents send` |
+| `<pane>` | a pane id such as `w3:p1N` | required | The agent or plain terminal to read |
 | `--lines <n>` | 1 to 1000 | 200 | How many of the latest lines to show |
 | `--after <revision>` | a `revision` from an earlier read | unset | Wait up to 5 seconds for something newer |
 | `--machine <name>` | machine name, alias, UUID, unique prefix, or `local` | all hosts | Only this Mac, or only one SSH machine |
@@ -62,7 +62,7 @@ only the visible screen is available for it.
 | --- | --- |
 | 0 | The pane was read, changed or not |
 | 1 | Herdr returned an error |
-| 2 | `--lines` is out of range, or the pane is a terminal |
+| 2 | `--lines` is out of range |
 | 3 | No such pane, more than one match, or `--machine` named no configured machine |
 
 ## Where to go next

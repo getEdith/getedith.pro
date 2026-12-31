@@ -6,8 +6,8 @@ every stopped agent at once. A message can wait until the agent finishes, until
 a delay elapses, or until a clock time.
 
 ```
-ed agents send <pane> <message> [--machine <name>] [--session <name>] [--when-finished] [--in <delay>] [--at <time>] [--json]
-ed agents send all|working|stopped <message> [--machine <name>] [--session <name>] [--when-finished] [--in <delay>] [--at <time>] [--json]
+ed agents send <pane> <message> [--more <text>]... [--machine <name>] [--session <name>] [--when-finished] [--in <delay>] [--at <time>] [--json]
+ed agents send all|working|stopped <message> [--more <text>]... [--machine <name>] [--session <name>] [--when-finished] [--in <delay>] [--at <time>] [--json]
 ```
 
 ## Arguments and options
@@ -16,10 +16,11 @@ ed agents send all|working|stopped <message> [--machine <name>] [--session <name
 | --- | --- | --- | --- |
 | `<pane>` | a pane id such as `w3:p1N`, or `all`, `working`, or `stopped` | required | One agent, every agent, every agent in the middle of a turn, or every idle and finished agent |
 | `<message>` | text | required | What to type; leading and trailing whitespace is trimmed |
+| `--more <text>` | text, repeatable | none | Follows the message directly. One argument holds up to 4,096 bytes and all of them together 16,384. Write `--more=-x` when it starts with a dash |
 | `--machine <name>` | machine name, alias, UUID, unique prefix, or `local` | all hosts | Only this Mac, or only one SSH machine |
 | `--session <name>` | Herdr session name | any | Narrow a pane id, or a group, to one session |
 | `--when-finished` | flag | off | Hand the message to the background agent, which sends it once the agent next finishes |
-| `--in <delay>` | `15m`, `90m`, `1h`, or `1h30m` | unset | Send once after this delay. Up to 7 days |
+| `--in <delay>` | `15m`, `90m`, `1h`, or `1h30m` | unset | Send once after this delay. Up to 14 days |
 | `--at <time>` | `16:30`, `4:30pm`, `4pm`, or `tomorrow 9:00am` | unset | Send once at this future clock time. Bare times are 24-hour |
 | `--json` | flag | off | Emit JSON on stdout |
 

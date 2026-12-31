@@ -120,6 +120,9 @@ valid offline entitlement. Scheduled background work waits for a successful
 current license check before starting. Keep the licensed host connected to run
 scheduled work; an already admitted job can finish. Deploy the website
 `LicenseService/Authorize` endpoint before rebuilding the host, extension and backend.
+The backend asks it in binary. A backend from before Edith 1.0.86 asks in JSON,
+which the website refuses, so it answers 503 until you deploy it again from
+Memory's setup.
 Authorization checks are retained as website abuse evidence; cached local
 requests and private memory contents are not sent as central usage telemetry.
 

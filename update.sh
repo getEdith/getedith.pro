@@ -31,6 +31,7 @@ dry_run=0
 assume_yes=0
 rollback=0
 health_problem=""
+setup_step="to finish starting. Look"
 work_dir=""
 mount_point=""
 use_sudo=0
@@ -168,10 +169,10 @@ fetch() {
     --retry 3 --retry-delay 2 --connect-timeout 20 "$@"
 }
 
-post_json() {
+post_binary() {
   curl --fail --silent --show-error --proto '=https' --tlsv1.2 --max-redirs 0 \
     --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 60 \
-    --request POST --header 'Content-Type: application/json' "$@"
+    --request POST --header 'Content-Type: application/proto' "$@"
 }
 
 read_latest_release() {
@@ -194,20 +195,35 @@ read_license_key() {
     exec 3<&-
   fi
   key="$(printf '%s' "$key" | tr -d '[:space:]')"
-  [[ "$key" =~ ^[A-Za-z0-9_-]{8,128}$ ]] || fail "That license key doesn't look right, so nothing was changed."
+  [[ "$key" =~ ^[A-Za-z0-9_-]{8,127}$ ]] || fail "That license key doesn't look right, so nothing was changed."
   printf '%s\n' "$key"
 }
 
+download_request() {
+  printf "\\x0a\\x$(printf '%02x' "${#1}")%s" "$1"
+}
+
+download_link() {
+  LC_ALL=C grep -aoE "${file_prefix}[A-Za-z0-9/._~%&=+?-]+" "$1" | head -n 1
+}
+
+refuse_download() {
+  case "$1" in
+    415 | 426) fail "This copy of the update script is too old, so nothing was changed. Get the current one and run it: curl -fsSL https://getedith.pro/update_app_to_latest.sh | bash" ;;
+    429) fail "Too many attempts from this network, so nothing was changed. Try again in a few minutes." ;;
+    4*) fail "The license key wasn't accepted for this download, so nothing was changed. Check the key and try again." ;;
+    *) fail "Couldn't reach the Edith license server, so nothing was changed. Check your internet connection and try again." ;;
+  esac
+}
+
 request_download_link() {
-  local key request="$work_dir/download-request.json" answer="$work_dir/download-link.json" path
+  local key request="$work_dir/download-request" answer="$work_dir/download-link" path status
   key="$(read_license_key)"
-  (umask 077 && printf '{"licenseKey":"%s"}' "$key" >"$request")
-  post_json --output "$answer" --data "@$request" "$download_link_url" ||
-    fail "The license key wasn't accepted for this download, so nothing was changed. Check the key and try again."
+  (umask 077 && download_request "$key" >"$request")
+  status="$(post_binary --write-out '%{http_code}' --output "$answer" --data-binary "@$request" "$download_link_url")" ||
+    refuse_download "$status"
   rm -f "$request"
-  latest_dmg_url="$(plutil -extract fileUrl raw -o - "$answer" 2>/dev/null || true)"
-  [[ "$latest_dmg_url" == "$file_prefix"* ]] && [[ "$latest_dmg_url" =~ ^[A-Za-z0-9:/._~%\&=+?-]+$ ]] ||
-    fail "The download link points somewhere unexpected, so nothing was changed."
+  latest_dmg_url="$(download_link "$answer" || true)"
   path="${latest_dmg_url#"$file_prefix"}"
   [[ "${path%%\?*}" == "v$latest_version/Edith.dmg" ]] ||
     fail "The download link points somewhere unexpected, so nothing was changed."
@@ -329,26 +345,36 @@ wait_for_cli() {
   return 1
 }
 
-license_state() {
-  local status="$work_dir/license.json"
+setup_state() {
+  local status="$work_dir/license.json" license sign_in
   run_bounded 10 "$1/Contents/MacOS/ed" license status --json >"$status" 2>/dev/null || return 1
-  if [[ "$(plutil -extract licensed raw -o - "$status" 2>/dev/null || true)" == true ]]; then
-    printf 'licensed\n'
-  else
-    plutil -extract status raw -o - "$status" 2>/dev/null || printf 'locked\n'
-  fi
+  license="$(plutil -extract status raw -o - "$status" 2>/dev/null || printf 'locked\n')"
+  [[ "$(plutil -extract licensed raw -o - "$status" 2>/dev/null || true)" == true ]] && license=licensed
+  sign_in="$(plutil -extract signIn raw -o - "$status" 2>/dev/null || true)"
+  case "$license:$sign_in" in
+    licensed:checking | unverified:*) printf 'checking\n' ;;
+    licensed:required | needsKey:required) printf 'sign-in\n' ;;
+    licensed:*) printf 'ready\n' ;;
+    *) printf 'license\n' ;;
+  esac
 }
 
-wait_for_license() {
-  local app="$1" ticks=0 unanswered=0 asked=0 state
+wait_for_setup() {
+  local app="$1" ticks=0 unanswered=0 asked="" state
   while ((ticks < license_timeout)); do
     [[ -n "$(running_pids "$app")" ]] || return 0
-    if state="$(license_state "$app")"; then
+    if state="$(setup_state "$app")"; then
       unanswered=0
-      [[ "$state" == licensed ]] && return 0
-      if [[ "$state" != unverified ]] && ((asked == 0)); then
-        say "Edith $latest_version needs your license key. Enter it in the Edith window to finish the update."
-        asked=1
+      [[ "$state" == ready ]] && return 0
+      if [[ "$state" != checking && "$state" != "$asked" ]]; then
+        asked="$state"
+        if [[ "$state" == sign-in ]]; then
+          setup_step="for you to sign in. Do that"
+          say "Edith $latest_version needs you to sign in. Do that in the Edith window to finish the update."
+        else
+          setup_step="for your license key. Enter it"
+          say "Edith $latest_version needs your license key. Enter it in the Edith window to finish the update."
+        fi
       fi
     else
       unanswered=$((unanswered + 1))
@@ -685,10 +711,10 @@ finish_running() {
     health_problem="It didn't open"
     restore_after_failure "$app" "$build"
   fi
-  if ! wait_for_license "$app"; then
+  if ! wait_for_setup "$app"; then
     forget_failure "$build"
     say ""
-    say "Edith $latest_version is installed and waiting for your license key. Enter it in the Edith window to start using it."
+    say "Edith $latest_version is installed and waiting $setup_step in the Edith window to start using it."
     exit 0
   fi
   if ((extension_count > 0)); then
