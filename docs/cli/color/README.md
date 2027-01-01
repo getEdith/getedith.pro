@@ -54,12 +54,11 @@ picking is an app request and uses exit 4 when it cannot be delivered.
   has nothing to unset here, and neither `ed config export` nor Edith's own
   settings backup carries the swatches to another Mac.
 - Order is newest first because the app inserts each new swatch at the front
-  and truncates to `colorPickerHistorySize`. `ed` re-reads the store on every
+  and keeps the newest 100. `ed` re-reads the store on every
   invocation and does no sorting of its own, so the first row is always the
   most recent pick.
-- Lowering `colorPickerHistorySize` does not trim what is already stored. The
-  cap is applied when the next colour is picked, so until then
-  `ed color ls --limit 0` can return more swatches than the setting allows.
+- `colorPickerHistorySize` says how many of them are shown. Lowering it removes
+  nothing, so raising it again brings the older swatches back.
 - Unreadable or absent stored data decodes to an empty history rather than to
   an error, so a corrupted key looks exactly like a picker you have never used.
 - Every swatch is opaque. The formatters clamp each component to 0 through 1,

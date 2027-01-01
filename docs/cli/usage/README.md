@@ -42,6 +42,7 @@ Usage page in Edith shows the same numbers and limits.
 | `ed usage machines disable` | Stops collecting from a machine, keeping what it already gave |
 | `ed usage machines forget` | Drops what a machine gave and stops counting it |
 | `ed usage refresh` | Re-collects local usage and tops up counted machines that are stale |
+| `ed usage restore` | Adds the usage history saved in Edith Cloud to this Mac |
 | `ed usage statusline` | Runs `ed usage statusline status`, the default subcommand |
 | `ed usage statusline status` | Whether Claude Code's status line feeds Edith, and when it last did |
 | `ed usage statusline install` | Points Claude Code's status line at Edith so Claude limits flow in |
@@ -66,6 +67,7 @@ Usage page in Edith shows the same numbers and limits.
 - [`ed usage export`](./export.md)
 - [`ed usage machines`](./machines.md)
 - [`ed usage refresh`](./refresh.md)
+- [`ed usage restore`](./restore.md)
 - [`ed usage statusline`](./statusline.md)
 
 ## Exit codes

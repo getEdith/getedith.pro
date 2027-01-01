@@ -7,16 +7,19 @@ Restores the attention library from Edith Cloud.
 Usage:
 
 ```
-ed attention restore [--yes] [--json]
+ed attention restore [--yes] [--partial] [--json]
 ```
 
-Without `--yes` this prints the plan. `--yes` asks the agent to replace local attention data from the backup.
+Without `--yes` this prints the plan. `--yes` brings the backup back. A Mac that has already recorded something keeps it and gets only what is missing.
+
+While files of the backup are still arriving on this Mac, the restore stops and says how many are missing. `--partial` restores what is there and names the missing days. Such a restore is not complete. Run `ed attention restore --yes` again once the files have arrived: it adds only the missing days and keeps everything recorded since.
 
 Examples:
 
 ```
 ed attention restore
 ed attention restore --yes
+ed attention restore --yes --partial
 ```
 
 See also:

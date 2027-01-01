@@ -172,10 +172,9 @@ not here cannot be set, and `import` skips it.
 | `dashPaths` | string | none | shared | Folder scope for the dashboard charts. |
 | `dashRange` | string | `all` | shared | Dashboard date range. |
 | `dashSources` | csv | none | shared | Comma separated usage sources included in the dashboard. |
-| `dashKnownSources` | csv | none | shared | Sources seen so far, used to auto-select newly discovered ones. |
-| `dashSourceSelectionVersion` | int | none | shared | Schema version of the stored source selection. |
+| `dashKnownSources` | csv | none | shared | Sources seen when the filter was chosen, so newer ones are shown. |
 | `dashModels` | string | none | shared | Model filter for the dashboard charts. |
-| `dashKnownModels` | string | none | shared | Models seen so far, used to auto-select newly discovered ones. |
+| `dashKnownModels` | string | none | shared | Models seen when the filter was chosen, so newer ones are shown. |
 | `dashSort` | string | `cost` | shared | Model table sort column. |
 | `dashSortAsc` | bool | `false` | shared | Sort the model table ascending. |
 | `dashHeatMetric` | string: `tokens`, `cost` | `tokens` | shared | Metric the activity heatmap colours by. |
@@ -316,7 +315,8 @@ not here cannot be set, and `import` skips it.
 | `clipboardSaveFiles` | bool | none | shared | Capture copied files. |
 | `clipboardSaveImages` | bool | none | shared | Capture copied images. |
 | `clipboardSaveText` | bool | none | shared | Capture copied text. |
-| `clipboardBackup` | bool | none | shared | Include clipboard history in the Edith Cloud backup. |
+| `clipboardBackup` | bool | none | shared | Include copied text and links up to 1 MB each in the Edith Cloud backup. |
+| `clipboardBackupEverything` | bool | none | shared | Also back up pictures, files and documents up to 16 MB each. |
 | `clipboardWindowPositionX` | number | none | shared | Last clipboard panel x position. |
 | `clipboardWindowPositionY` | number | none | shared | Last clipboard panel y position. |
 
@@ -400,7 +400,7 @@ Every installed tool that can show notch activity also gets `<tool>ShowInNotch` 
 | `colorPickerEnabled` | bool | `false` | shared | Color Picker extension: system loupe on a hotkey. |
 | `colorPickerCopyFormat` | string: `hex`, `rgb`, `hsl`, `swiftUI`, `nsColor` | `hex` | shared | Format the sampled colour is copied in. |
 | `colorPickerProfile` | string: `sRGB`, `displayP3` | `sRGB` | shared | Colour space the loupe samples in. |
-| `colorPickerHistorySize` | int | none | shared | Number of swatches kept in the history. |
+| `colorPickerHistorySize` | int | `100` | shared | Number of recent swatches shown. |
 | `colorPickerHotKeyCode` | int | none | shared | Virtual key code of the colour picker shortcut. |
 | `colorPickerHotKeyMods` | int | none | shared | Carbon modifier mask of the colour picker shortcut. |
 | `colorPickerHotKeyLabel` | string | none | shared | Printable label for the colour picker shortcut. |

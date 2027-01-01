@@ -1,6 +1,6 @@
 # `ed attention backup`
 
-Uploads the attention library to Edith Cloud.
+Starts an upload of the attention library to Edith Cloud.
 
 [`ed attention`](./README.md)
 
@@ -10,7 +10,8 @@ Usage:
 ed attention backup [--json]
 ```
 
-This asks the background agent for the same backup Attention settings run.
+This starts the same backup Attention runs every 15 minutes while Edith Cloud backup is on in
+Settings. It continues in the background and sends only what changed.
 
 Examples:
 

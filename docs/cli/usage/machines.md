@@ -241,7 +241,8 @@ no app is involved: the numbers leave `usage.json` there and then. A refresh
 already running elsewhere counts as merged, since it will pick the change up.
 This is the one verb here that accepts a raw id for a machine that is no longer
 in the directory, so usage left behind by a deleted machine can still be
-cleared.
+cleared. The machine's history also leaves this Mac's copy in Edith Cloud with
+the next backup, and a restore does not bring it back here.
 
 ## Where to go next
 

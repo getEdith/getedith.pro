@@ -23,7 +23,7 @@ accepted and `SwiftUI`, `swiftui` and `hexadecimal` are not; an unknown name
 exits 3 and lists the five it accepts. `--limit` is checked before the format
 name and before the store is read, so a negative value exits 2 with
 `--limit cannot be negative` on stderr and nothing on stdout. `--limit 0` is not
-unbounded in practice: the app caps what it stores at `colorPickerHistorySize`,
+unbounded in practice: the app shows as many as `colorPickerHistorySize` says,
 which is clamped to 1 through 100.
 
 `--json` shape, an array with one object per colour:
