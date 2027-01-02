@@ -8,6 +8,7 @@ ed audio ls [--json]
 ed audio volume <app> <level> [--json]
 ed audio mute <app> [--json]
 ed audio unmute <app> [--json]
+ed audio icon <bundle id> [--side <pixels>] [--json]
 ```
 
 `<app>` is a name, a bundle id, or a process id. `<level>` is 0 to 100. 0 mutes

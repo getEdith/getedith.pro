@@ -49,6 +49,7 @@ appears rather than a missing key, so the shape is stable across runs.
 | --- | --- | --- |
 | `allDay` | boolean | The event's all-day flag |
 | `calendar` | string | The name of the calendar the event came from, `""` when EventKit does not give one |
+| `calendarID` | string | A stable id of that calendar, as used by `ed calendar preferences` |
 | `end` | string | End instant, ISO 8601 in UTC, for example `2026-08-08T11:30:00Z` |
 | `location` | string or null | The event's location field, verbatim, `null` when it has none |
 | `meetingURL` | string or null | A detected video call link, `null` when none was found |

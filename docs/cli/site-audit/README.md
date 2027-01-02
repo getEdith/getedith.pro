@@ -16,6 +16,10 @@
 | [`ed site-audit start`](./start.md) | Audits the selected pages. |
 | [`ed site-audit stop`](./stop.md) | Cancels a running audit after `--yes`. |
 | [`ed site-audit run`](./run.md) | Shows one run, its issues, and a social card. |
+| [`ed site-audit page`](./page.md) | Shows everything a run found on one page. |
+| [`ed site-audit score`](./score.md) | Scores one page of a run. |
+| [`ed site-audit picture`](./picture.md) | Reads the share picture of a page. |
+| [`ed site-audit site-picture`](./site-picture.md) | Reads the small picture of a project. |
 | [`ed site-audit certificate`](./certificate.md) | Shows or checks the site's TLS certificate. |
 
 `ls` is the default, so a bare `ed site-audit` lists projects. `ls` is also `list`, `delete` is also `rm`, and `certificate` is also `cert`.

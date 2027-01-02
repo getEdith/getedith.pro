@@ -7,11 +7,18 @@ is closed.
 
 ```
 ed agents hooks [ls] [--json]
+ed agents hooks edit <id> <message> [--json]
+ed agents hooks move <id> (--before <id> | --after <id>) [--json]
 ed agents hooks rm <id> [--yes] [--json]
 ```
 
 `ed agents hooks` runs `ed agents hooks ls`. `list` is an alias for `ls` and
 `remove` for `rm`.
+
+`edit` replaces the text of a message that is still waiting. `move` changes the
+order of the messages for one agent: those that wait for it to finish go out one
+after the other. Both print the list as `ls` does, and exit 2 when a message is
+no longer waiting.
 
 ## `rm` arguments
 

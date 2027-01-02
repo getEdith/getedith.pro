@@ -7,6 +7,11 @@ or a key. Adding an account and signing in happen in Edith.
 ```
 ed agents accounts [ls] [--refresh] [--json]
 ed agents accounts default <account> [--json]
+ed agents accounts rename <account> --name <name> [--json]
+ed agents accounts enable <account> [--json]
+ed agents accounts disable <account> [--json]
+ed agents accounts sign-out <account> [--yes] [--json]
+ed agents accounts remove <account> [--yes] [--json]
 ```
 
 `list` is an alias for `ls`.
@@ -24,9 +29,12 @@ open page follows within about two seconds. A disabled account is refused. While
 the stored account is disabled, or after it was removed, new agents use the first
 enabled account.
 
+`sign-out` erases the login from this Mac and keeps the entry; `remove` deletes
+both. Without `--yes` they print the plan and change nothing.
+
 ## `--json` shape
 
-Both commands print the same object. No account is `default` when the choice is
+All commands except `sign-out` and `remove` print the same object. No account is `default` when the choice is
 `cli`.
 
 ```json

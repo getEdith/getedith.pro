@@ -175,9 +175,14 @@ ed camera play playing|paused|stopped [--json]
 ed camera freeze [--json]
 ed camera screen list [--json]
 ed camera screen window:123 [--json]
-ed camera record start --path ~/Movies/meeting.mp4 [--json]
+ed camera record start [--path ~/Movies/meeting.mp4] [--json]
 ed camera record stop [--json]
 ed camera mirror true|false [--json]
+ed camera adjust <change> [--json]
+ed camera preview [--json]
+ed camera browse [path] [--json]
+ed camera picture <file> [--side <pixels>] [--json]
+ed camera part <file> [--offset <bytes>] [--json]
 ```
 
 Video files loop unless `--once` is set. Pause video holds its current position;
@@ -187,7 +192,8 @@ windows require macOS screen recording permission. A window that closes must be
 selected again.
 
 Record saves the composed outgoing picture, including looks and overlays, as an
-MP4. It can record without another app opening the virtual camera. Stop recording
+MP4. Without `--path` the file goes to the folder of the last recording, or to
+Movies. It can record without another app opening the virtual camera. Stop recording
 waits for the file to finish before reporting it saved. When source audio is on
 for a video or screen source at the start of recording, the MP4 also includes
 that sound.
@@ -197,6 +203,17 @@ to check overlay text. Mirror self preview affects only Edith's preview. Flip
 participant output, or `ed camera mirror`, flips the complete outgoing image,
 including text, for every recipient. Leave it off for readable text in the
 normal outgoing stream.
+
+`ed camera adjust` takes a JSON object with only the values that change, such as
+`'{"composition":{"look":{"warmth":0.2}}}'`. The names are the ones
+`ed camera status --json` prints: `composition` with `framing`, `look`,
+`background` and `overlays`, then `transition`, `mirrorPreview`, `sharpZoom` and `loop`.
+Values out of range are clamped, and unknown top-level names are refused.
+
+`ed camera preview` returns one small frame of the picture meeting apps receive.
+It returns nothing while no app uses the camera, and never turns the camera on.
+`browse`, `picture` and `part` list and read files on this Mac. Edith on an
+iPhone uses them to choose a video or backdrop and to play a recording.
 
 ## Source audio
 

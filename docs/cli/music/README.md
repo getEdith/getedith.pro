@@ -41,6 +41,14 @@ it, so `ed np --json` and `ed music --player spotify` both work.
 | `ed music unfavorite <track>` | Remove a track from favourites. Aliased `unfavourite`. |
 | `ed music reveal <track>` | Reveal a track in Finder. |
 | `ed music open` | Open the music library in Finder. |
+| [`ed music now`](./now.md) | Every source Edith can control, with its position, volume and queue. |
+| [`ed music source`](./source.md) | Choose the source of the Music page. |
+| [`ed music control`](./control.md) | Control one source: play, skip, seek, volume, shuffle or repeat. |
+| [`ed music favorites`](./favorites.md) | List favourite tracks, or play them. Aliased `favourites`. |
+| [`ed music artwork`](./artwork.md) | Read the artwork of what a source is playing. |
+| [`ed music cover`](./cover.md) | Read the cover of a library track or Spotify item. |
+| [`ed music spotify`](./spotify.md) | Browse and play the connected Spotify account. |
+| [`ed music downloads`](./downloads.md) | Save audio from a link to the music library. |
 
 ## Players
 

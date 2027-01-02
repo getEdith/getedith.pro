@@ -8,7 +8,7 @@ ed clipboard rm <index> [--json] [--yes]
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `<index>` | integer, from 1 | required | The entry number, counting from 1. |
+| `<index>` | integer, from 1 | required | The entry number, counting from 1, or its id. |
 | `--json` | flag | off | Emit JSON on stdout. |
 | `--yes` | flag | off | Apply the removal. Without it, preview the exact entry. |
 

@@ -178,6 +178,8 @@ it. It lives in your login keychain, in the same item the app reads and writes.
 ## Commands
 
 - [`ed machines ls`](./ls.md)
+- [`ed machines fleet`](./fleet.md)
+- [`ed machines hosts`](./hosts.md)
 - [`ed machines show`](./show.md)
 - [`ed machines add`](./add.md)
 - [`ed machines edit`](./edit.md)

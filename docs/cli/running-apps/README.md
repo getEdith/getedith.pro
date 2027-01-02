@@ -14,11 +14,19 @@ Applying a quit needs `--yes`. Edith does the quitting, the same way the
 | --- | --- |
 | `ed running-apps ls` | Lists every app with a Dock presence, with its pid, CPU, memory and bundle id. Runs when you type `ed running-apps` with no subcommand, and answers to `ed running-apps list`. |
 | `ed running-apps quit` | Previews or applies an exact plan for one app by name, bundle id or prefix, or everything except Finder and Edith with `--all`. |
+| [`ed running-apps overview`](./overview.md) | Shows running apps together with Quit Guard. |
+| [`ed running-apps quit-guard`](./quit-guard.md) | Turns Quit Guard on or off. |
+| [`ed running-apps quits-at-once`](./quits-at-once.md) | Lets one app quit without holding Command-Q. |
+| [`ed running-apps icon`](./icon.md) | Reads an app's icon as a small picture. |
 
 ## Commands
 
 - [`ed running-apps ls`](./ls.md)
 - [`ed running-apps quit`](./quit.md)
+- [`ed running-apps overview`](./overview.md)
+- [`ed running-apps quit-guard`](./quit-guard.md)
+- [`ed running-apps quits-at-once`](./quits-at-once.md)
+- [`ed running-apps icon`](./icon.md)
 
 ## Exit codes
 

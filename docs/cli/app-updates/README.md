@@ -10,6 +10,10 @@
 | [`ed app-updates scan`](./scan.md) | Prints the application and exact support files Edith can review. |
 | [`ed app-updates remove`](./remove.md) | Previews the removal selection, or moves it with `--yes`. |
 | [`ed app-updates install`](./install.md) | Verifies and previews a single-app disk image, or installs it with `--yes`. |
+| [`ed app-updates installers`](./installers.md) | Lists downloaded disk images and packages. |
+| [`ed app-updates review-image`](./review-image.md) | Checks a disk image without installing it. |
+| [`ed app-updates folders`](./folders.md) | Lists folders to look for installers in. |
+| [`ed app-updates reveal`](./reveal.md) | Shows an app or one of its files in Finder. |
 | [`ed app-updates updates`](./updates.md) | Discovers the unified update inventory. |
 | [`ed app-updates update`](./update.md) | Previews a selected update batch, or runs it with `--yes`. |
 | [`ed app-updates history`](./history.md) | Shows persisted per-item update results. |

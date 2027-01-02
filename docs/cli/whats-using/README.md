@@ -7,7 +7,16 @@ quits what holds it, and ejects a volume or explains exactly what blocks it.
 
 [The `ed` command line](../README.md)
 
-It has no command group of its own. Every action is an operation on the running
+```
+ed whats-using disks [--json]
+ed whats-using check <path> [--json]
+ed whats-using eject <path> [--json]
+ed whats-using quit <pid> [--executable <path>] [--json]
+ed whats-using force-quit <pid> --yes [--executable <path>] [--json]
+ed whats-using browse [<path>] [--json]
+```
+
+Every action is also an operation on the running
 extension through [`ed invoke`](../invoke/README.md), with a JSON payload and a
 JSON result on stdout. A refused request prints its reason on stderr and exits
 non-zero, as described in [conventions](../conventions.md).

@@ -20,6 +20,7 @@ command exits 4 and says which.
 | `ed calendar directions <event>` | Opens the event location in Maps |
 | `ed calendar availability` | Lists open times for a meeting length without event details, optionally copied |
 | `ed calendar cost <event> --scenario 6x90` | Estimates the event's cost from your own headcount and hourly rates |
+| `ed calendar preferences` | Reads or changes which events show, reminders and saved links |
 
 `ed calendar list` is an alias for `ed calendar ls`, and `ed calendar free` is
 an alias for `ed calendar availability`.
@@ -32,6 +33,7 @@ an alias for `ed calendar availability`.
 - [`ed calendar directions`](./directions.md)
 - [`ed calendar availability`](./availability.md)
 - [`ed calendar cost`](./cost.md)
+- [`ed calendar preferences`](./preferences.md)
 
 ## Exit codes
 

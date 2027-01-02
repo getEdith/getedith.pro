@@ -8,7 +8,19 @@ supported.
 
 [The `ed` command line](../README.md)
 
-It has no command group of its own. Every action is an operation on the running
+```
+ed battery-care status [--json]
+ed battery-care on [--json]
+ed battery-care off [--json]
+ed battery-care set [--limit <n>] [--mode limit|sailing] [--floor <n>] [--discharge on|off] [--heat-protection on|off] [--heat-limit <n>] [--json]
+ed battery-care top-up [--json]
+ed battery-care stop-top-up [--json]
+ed battery-care events [--json]
+ed battery-care mark <id> [--json]
+ed battery-care unmark <id> [--json]
+```
+
+Every action is also an operation on the running
 extension through [`ed invoke`](../invoke/README.md), with a JSON payload and a
 JSON result on stdout. A refused request prints its reason on stderr and exits
 non-zero, as described in [conventions](../conventions.md).

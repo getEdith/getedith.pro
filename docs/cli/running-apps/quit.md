@@ -5,6 +5,7 @@ Finder and Edith are always protected.
 
 ```
 ed running-apps quit <app> [--force] [--yes] [--json]
+ed running-apps quit --pid <pid> [--force] [--yes] [--json]
 ed running-apps quit --all [--force] [--yes] [--json]
 ```
 
@@ -22,6 +23,7 @@ the plan, change nothing, and do not require Edith to be running.
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
 | `--all` | flag | off | Select every app except Finder and both Edith processes. Cannot be combined with an app name. |
+| `--pid` | process id | none | Select the app with this process id, so two apps with the same name cannot be mixed up. |
 | `--force` | flag | off | Plan or request `forceTerminate` instead of a normal quit. This can prevent an app from saving. |
 | `--yes` | flag | off | Apply the exact plan. Required for named targets and `--all`. |
 | `--json` | flag | off | Emit one JSON document on stdout. |

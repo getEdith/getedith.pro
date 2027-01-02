@@ -25,6 +25,8 @@ the UI would act on.
 | `ed clipboard ls` | List the history, pinned first, with each entry's number |
 | `ed clipboard stats` | How many entries there are, what they weigh, and the split by family |
 | `ed clipboard get <index>` | Print one entry as plain text on stdout |
+| `ed clipboard capture [on\|off]` | Pause or resume recording new copies |
+| `ed clipboard picture <index>` | Read a small picture of an image or file entry |
 | `ed clipboard inspect <index>` | List or preview the representations of one entry |
 | `ed clipboard copy <index>` | Put one entry back on the pasteboard and bump it to the top; `--type` copies one representation |
 | `ed clipboard pin <index>` | Keep one entry at the top and out of the retention sweep |
@@ -42,6 +44,8 @@ answers to `size`.
 - [`ed clipboard stats`](./stats.md)
 - [`ed clipboard get`](./get.md)
 - [`ed clipboard inspect`](./inspect.md)
+- [`ed clipboard capture`](./capture.md)
+- [`ed clipboard picture`](./picture.md)
 - [`ed clipboard copy`](./copy.md)
 - [`ed clipboard pin`](./pin.md)
 - [`ed clipboard unpin`](./unpin.md)

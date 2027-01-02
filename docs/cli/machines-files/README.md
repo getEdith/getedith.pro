@@ -29,6 +29,8 @@ lives in the running app.
 | `ed machines files launch` | Download a remote file and open it in its default Mac app. |
 | `ed machines files reveal` | Download a remote file and reveal it in Finder. |
 | `ed machines files put` | Upload one file to the machine. |
+| `ed machines files receive` | Put a file from another device on the machine, in parts. |
+| `ed machines files read` | Read a part of a remote file as base64. |
 | `ed machines files cp` | Copy paths into a directory there. |
 | `ed machines files mv` | Move paths into a directory there. |
 | `ed machines files rename` | Rename one path in place. |
@@ -86,6 +88,8 @@ to `ed machines exec`.
 - [`ed machines files launch`](./launch.md)
 - [`ed machines files reveal`](./reveal.md)
 - [`ed machines files put`](./put.md)
+- [`ed machines files receive`](./receive.md)
+- [`ed machines files read`](./read.md)
 - [`ed machines files cp`](./cp.md)
 - [`ed machines files mv`](./mv.md)
 - [`ed machines files rename`](./rename.md)

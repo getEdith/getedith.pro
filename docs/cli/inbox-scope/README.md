@@ -3,7 +3,24 @@
 [CLI reference](../README.md)
 
 Inbox scope reads a local Mailpit for the projects you save. Enable
-`inboxScope`, then use [ed invoke](../invoke/README.md). Every payload is a JSON
+`inboxScope` first.
+
+| Command | What it does |
+| --- | --- |
+| `ed inbox-scope projects` | Lists the connected projects. Runs by default. |
+| `ed inbox-scope save <name>` | Connects a project, or changes one with `--id`. Takes `--address` and `--filter`. |
+| `ed inbox-scope select <id>` | Selects a project. |
+| `ed inbox-scope remove <id>` | Forgets a connection after `--yes`. |
+| `ed inbox-scope messages` | Lists 50 messages, the newest first. `--start` skips that many. |
+| `ed inbox-scope read <message>` | Reads a message with its codes and links. |
+| `ed inbox-scope headers <message>` | Shows the headers. |
+| `ed inbox-scope check-html <message>` | Shows what mail apps do not support. |
+| `ed inbox-scope check-links <message>` | Lets Mailpit request every link. |
+| `ed inbox-scope mark <message>` | Marks a message read, or unread with `--unread`. |
+| `ed inbox-scope delete <message>` | Deletes a message from Mailpit after `--yes`. |
+
+Message commands use the selected project unless `--project` names another one.
+Scripts can also use [ed invoke](../invoke/README.md). Every payload is a JSON
 object. Operations that read Mailpit take an optional `projectID` and use the
 selected project without one; message operations also need `messageID`.
 

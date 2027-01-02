@@ -8,7 +8,7 @@ ed clipboard copy <index> [--plain] [--type <type>] [--json]
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `<index>` | integer, from 1 | required | The entry number, counting from 1. |
+| `<index>` | integer, from 1 | required | The entry number, counting from 1, or its id. |
 | `--plain` | flag | off | Copy as plain text even when the entry is styled. |
 | `--type` | type identifier or number | none | Copy only this representation, by type identifier or by its number. |
 | `--json` | flag | off | Emit JSON on stdout. |

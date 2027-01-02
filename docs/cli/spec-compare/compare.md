@@ -17,7 +17,9 @@ be oasdiff 1.37.0 or later in the 1.x series. Install it separately with
 `brew install oasdiff` if needed, then retry.
 
 The default output is deterministic Markdown. `--json` returns `base`, `revision`,
-`analyzer`, `operations` and `documentFindings`. Operations have `group` (added,
+`analyzer`, `breaking`, `warnings`, `infos`, `operations` and `documentFindings`.
+`--limit` keeps that many findings in the JSON, the most severe first, and `omitted`
+says how many were left out. Operations have `group` (added,
 removed or changed), `method`, `path`, `findings`, `baseSource` and `revisionSource`.
 Findings preserve the analyzer rule `id`, `text`, numeric `level`, and source
 locations where supplied. Level 3 is breaking, 2 is warning and 1 is information.

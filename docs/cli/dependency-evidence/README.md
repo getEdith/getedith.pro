@@ -2,8 +2,15 @@
 
 [CLI reference](../README.md)
 
-Enable the `dependencyEvidence` extension, then inspect a local repository through
-[`ed invoke`](../invoke/README.md). Every operation requires an absolute path to
+| Command | What it does |
+| --- | --- |
+| `ed dependency-evidence report <repository>` | Lists the packages with their declared license and what was found. |
+| `ed dependency-evidence package <repository> <id>` | Shows where a package is, who needs it and its license files. |
+| `ed dependency-evidence text <repository> <file>` | Prints one license file. |
+| `ed dependency-evidence markdown <repository>` | Prints the whole inventory as Markdown. |
+| `ed dependency-evidence choose [folder]` | Lists the folders to choose from. |
+
+Scripts that need every field use [`ed invoke`](../invoke/README.md). Every operation requires an absolute path to
 a repository containing `package.json`, and rejects payloads with other keys or
 non-string values. No installation, network request or repository write is
 performed.

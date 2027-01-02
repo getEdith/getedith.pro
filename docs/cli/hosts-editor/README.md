@@ -2,8 +2,16 @@
 
 [CLI reference](../README.md)
 
-Hosts & Environment has no command group of its own. Every action on its page
-and Home card is an operation of the running extension, sent through
+```
+ed hosts ls [--limit <count>] [--json]
+```
+
+`ls` reads the hosts file: `total`, `enabled`, `groups` (`id`, `title`,
+`profile`, `entries`), `profiles` (`id`, `name`, `entries`, `active`) and
+`warnings`. It returns the first 500 entries unless `--limit` says otherwise,
+and never shows environment variables.
+
+Every action on the page and Home card is also an operation of the running extension, sent through
 [`ed invoke`](../invoke/README.md) with a JSON payload. Results are JSON on
 stdout; a refused request prints a JSON error on stderr and exits non-zero.
 

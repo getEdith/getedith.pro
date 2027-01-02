@@ -1,12 +1,14 @@
 # `ed machines terminal`
 
-`ed machines terminal` acts on terminal tabs that are already open in the Edith
-main app. It is separate from remote SSH execution: the command goes through the
+`ed machines terminal broadcast` acts on terminal tabs that are already open in
+the Edith main app. The other commands start a terminal for another program to
+draw. The group is separate from remote SSH execution: the command goes through the
 running app and is written into its existing terminal processes.
 
 ## Commands
 
 - [`ed machines terminal broadcast`](./broadcast.md)
+- [`open`, `read`, `type`, `resize` and `close`](./session.md)
 
 The group has no default subcommand. `ed machines terminal` prints its help and
 exits 0.

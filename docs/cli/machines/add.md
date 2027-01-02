@@ -5,7 +5,8 @@ Adds a machine to Edith's list. It appears in the app straight away.
 ```
 ed machines add <name> --host <host> [--port <n>] [--user <u>] [--key <path>]
                        [--alias <sshAlias>] [--mac <address>]
-                       [--password-stdin | --key-passphrase-stdin] [--json]
+                       [--password-stdin | --key-passphrase-stdin]
+                       [--clipboard-sync] [--json]
 ```
 
 ## Arguments
@@ -26,6 +27,7 @@ ed machines add <name> --host <host> [--port <n>] [--user <u>] [--key <path>]
 | `--mac` | string | none | MAC address for `ed machines power wake` to send its packet to. |
 | `--password-stdin` | flag | off | Read one line of login password from stdin and store it in the keychain. Sets `auth` to `Password`. |
 | `--key-passphrase-stdin` | flag | off | Read the key file's passphrase from stdin instead of a password. Only meaningful with `--key`. |
+| `--clipboard-sync` | flag | off | Copy on one machine and paste on the other. Installs the background service on both machines before the machine is saved, and needs sign-in with SSH keys. |
 | `--json` | flag | off | Emit JSON on stdout instead of the confirmation block. |
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 

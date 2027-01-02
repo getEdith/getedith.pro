@@ -14,6 +14,7 @@ timeline. Commands route to the `fileChangeTimeline` extension's running owner.
 | `ed file-changes restart` | Restart the selected workspace with a fresh baseline and a new burst boundary. The workspace and exclusions are remembered across app launches, so `restart` resumes the last selection. |
 | `ed file-changes bookmark <id>` | Save an event UUID from the retained timeline. Add `--remove` to remove that bookmark. An id that is not in the retained timeline is rejected. |
 | `ed file-changes bookmarks` | List saved events with their original workspace. |
+| `ed file-changes folders [<path>]` | List the usual places on this Mac, or the folders in one, to pick a workspace from. |
 
 All commands accept `--json`. `watch` and `restart` return while baseline
 preparation is pending. Poll `status --json` until `watching` is true; inspect

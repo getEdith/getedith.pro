@@ -12,8 +12,8 @@ ed attention rules import rules.json --json
 
 The document must contain `categories` and `rules` arrays. Use an empty categories
 array to import rules targeting existing categories. Rule IDs must be unique,
-category IDs must be unique, names cannot be empty, categories must exist and
-rules must have match criteria. The JSON response reports input counts and
+category IDs must be unique, names cannot be empty, a category cannot take the
+name of another one, categories must exist and rules must have match criteria. The JSON response reports input counts and
 whether the changes were saved.
 
 ## Where to go next

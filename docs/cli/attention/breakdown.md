@@ -26,7 +26,7 @@ together replace `--range`. Both are `yyyy-MM-dd`, and `--to` is inclusive.
 `--csv` prints `key,durationSeconds,interactions` and cannot be combined with
 `--json`.
 
-Each JSON row has the `key`, `durationSeconds`, `categorySeconds` keyed by
+Each JSON row has the `key`, its `title` as Edith shows it, `durationSeconds`, `categorySeconds` keyed by
 category ID, the number of keystrokes, clicks and scrolls as `interactions`, and up
 to three `entities` that the time belonged to.
 

@@ -76,9 +76,12 @@ are ignored so their output paths and postprocessing commands cannot alter a job
 | [`ed download open <n>`](./open.md) | Opens completed files. |
 | [`ed download reveal <n>`](./reveal.md) | Reveals completed files in Finder. |
 | [`ed download tool`](./tool.md) | Reports yt-dlp; `--update` requests its self-update. |
+| [`ed download log <n>`](./log.md) | Prints the newest output of one download. |
+| [`ed download estimate <url>`](./estimate.md) | Estimates the size of links without downloading them. |
+| [`ed download folders [path]`](./folders.md) | Lists folders a download can be saved in. |
 | [`ed download inbox`](./inbox.md) | Reviews recent files in a folder you choose and moves ready ones by hand. |
 
-All commands accept `--json`. `ed downloads` and `ed dl` are aliases;
+All commands accept `--json`, and every `<n>` also takes the id from `ls --json`. `ed downloads` and `ed dl` are aliases;
 `ed download` defaults to `ls`. Queue mutations require the background agent;
 saved history can be read offline. `ed tools update yt-dlp` updates the copy
 Edith installed, or a Homebrew copy with `brew upgrade`.

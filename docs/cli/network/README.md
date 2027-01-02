@@ -13,6 +13,8 @@
 | [`ed network ip`](./ip.md) | Asks one named endpoint for the public address. |
 | [`ed network totals`](./totals.md) | Shows the traffic counted per day. |
 | [`ed network reset`](./reset.md) | Clears the saved traffic totals. |
+| [`ed network overview`](./overview.md) | Everything the Network page shows, in one answer. |
+| [`ed network stop-test`](./stop-test.md) | Stops a running speed test. |
 
 Network needs no permission. Everything it counts stays on this Mac. The only requests it sends are the speed test, which `networkQuality` runs against Apple's servers, and the public address lookup, which goes to `api64.ipify.org`, and both happen only when you ask.
 

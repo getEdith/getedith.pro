@@ -19,6 +19,11 @@ CLI signed in to github.com on this Mac.
 | `ed code-review inbox` | List pull requests waiting on you or your teams |
 | `ed code-review inbox-open <id>` | Recheck an inbox pull request and open it in a review session |
 | [`ed code-review parent-board <owner/repository> --parent <branch>`](./parent-board.md) | Show open and landed task pull requests for one parent branch |
+| [`ed code-review pull <owner/repository> <number>`](./pull.md) | Show one pull request with its checks and conversation |
+| [`ed code-review files <owner/repository> <number>`](./pull.md) | Show the changed files of a pull request |
+| [`ed code-review changes <path>`](./pull.md) | Show the uncommitted changes of a checkout |
+| [`ed code-review comment <owner/repository> <number>`](./pull.md) | Preview or post a comment on a pull request, a line or a thread |
+| [`ed code-review review <owner/repository> <number>`](./pull.md) | Preview or post an approval or a request for changes |
 | `ed code-review open <path>` | Print the exact launch command without running it |
 | `ed code-review launch <path>` | Run a standalone Quinjet process in the current terminal or cmux |
 | `ed code-review status [session]` | Show one native session in the running Edith page |

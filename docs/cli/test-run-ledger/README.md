@@ -2,7 +2,17 @@
 
 [CLI reference](../README.md)
 
-Enable `testRunLedger`, then use [ed invoke](../invoke/README.md). Reports are
+| Command | What it does |
+| --- | --- |
+| `ed test-run-ledger ls` | Lists the repositories with stored runs. Runs by default. |
+| `ed test-run-ledger runs <repository>` | Lists the runs of a repository, oldest first. |
+| `ed test-run-ledger import <repository>` | Stores a run. Needs `--label` and one `--report` for each XML file. |
+| `ed test-run-ledger compare <repository> <baseline> <current>` | Compares two runs. `--slower` sets the seconds that count as slower. |
+| `ed test-run-ledger delete <repository> <id>` | Deletes a run after `--yes`. |
+| `ed test-run-ledger choose [folder]` | Lists the folders and XML files to choose from. |
+
+`--json` prints the results described below; `compare` keeps its answer under
+900 KB. Scripts can also use [ed invoke](../invoke/README.md). Reports are
 explicitly selected local files; the extension does not run tests, scan
 repositories or fetch remote data.
 

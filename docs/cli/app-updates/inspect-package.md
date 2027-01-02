@@ -5,14 +5,14 @@
 [The `ed` command line](../README.md)
 
 ```bash
-ed app-updates inspect-package ./Example.pkg [--json]
+ed app-updates inspect-package ./Example.pkg [--json] [--limit <n>] [--offset <n>]
 ```
 
 Inspects a selected flat macOS installer package using a private temporary copy. Reads the archive table of contents directly, then reads component identifiers, versions and install locations from each `PackageInfo`, declared install scripts and Distribution checks, payload paths from each component's bill of materials with `lsbom`, and system signature diagnostics from `pkgutil`. Product archives with several components are supported, including component names that the Distribution percent-encodes. Inspection never installs the package, never extracts its payload or script archives, and never executes its contents.
 
 The text output is the same concise manifest available from App Updates > Package inspector > Copy manifest. It includes up to 80 payload paths and 20 script declarations, with explicit omission counts. Each path is an install path: the component's install location joined with the path from its bill of materials, listed in component order. Paths from different components stay separate unless they resolve to the same install path. Script declarations and installer choices can change the final installed files. Script archives are identified without reading or executing their contents.
 
-`--json` returns `name`, `sizeBytes`, `components`, `payloadPaths`, `scripts`, `signatureStatus`, `signatureDetails`, `notices`, and `manifest`. The arrays contain every entry accepted within the inspection limits.
+`--json` returns `name`, `sizeBytes`, `components`, `payloadPaths`, `scripts`, `signatureStatus`, `signatureDetails`, `notices`, and `manifest`. The arrays contain every entry accepted within the inspection limits. `--limit` shortens `payloadPaths` and `--offset` skips the first ones, so a long list can be read in parts; `payloadCount` always has the full number.
 
 Exit status is 0 when the report is printed. An unsupported, malformed or oversized package, or a failure of the system tools, prints `error:` and the reason on standard error and exits with status 1 without a partial report. At most two inspections run at once; a further request fails with status 1 until one finishes.
 

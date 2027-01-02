@@ -8,7 +8,7 @@ ed clipboard unpin <index> [--json]
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `<index>` | integer, from 1 | required | The entry number, counting from 1. |
+| `<index>` | integer, from 1 | required | The entry number, counting from 1, or its id. |
 | `--json` | flag | off | Emit JSON on stdout. |
 
 Identical to `pin` in every respect but the value written, including the JSON

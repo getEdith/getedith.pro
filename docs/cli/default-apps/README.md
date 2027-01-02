@@ -8,7 +8,14 @@ change, and exports or imports the setup as a JSON file for another Mac.
 
 [The `ed` command line](../README.md)
 
-It has no command group of its own. Every action is an operation on the running
+```
+ed default-apps ls [--json]
+```
+
+`ls` returns `groups` (`id`, `title`, `kind`, `types`). Each type has `id`,
+`title`, `label` and the name of the `app` that opens it.
+
+Every action is also an operation on the running
 extension through [`ed invoke`](../invoke/README.md), with a JSON payload and a
 JSON result on stdout. A refused request prints its reason on stderr and exits
 non-zero, as described in [conventions](../conventions.md).

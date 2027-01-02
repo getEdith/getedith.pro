@@ -1,11 +1,12 @@
 # `ed agents approvals`
 
-Permission requests that Edith holds for your agents, when approvals are on for
-that agent in the Agents settings. Answer them on the Mac. This command only shows
-them: looking does not make Edith hold a new request.
+Permission requests that Edith holds for your agents. An agent's requests show up
+here when [`ed agents connections provider`](./connections.md) turned approvals on
+for it. Looking does not make Edith hold a new request.
 
 ```
 ed agents approvals [ls] [--json]
+ed agents approvals answer <id> <allow|deny> [--json]
 ```
 
 ## `--json` shape
@@ -26,8 +27,8 @@ ed agents approvals [ls] [--json]
 }
 ```
 
-`agent` is null when Edith cannot tell which pane asked. A
-request expires after two minutes and then follows the
+`agent` is null when Edith cannot tell which pane asked. `allow` permits
+the request this one time. A request expires after two minutes and then follows the
 agent's own behavior.
 
 ## Exit codes
@@ -35,7 +36,9 @@ agent's own behavior.
 | Code | When |
 | --- | --- |
 | 0 | Done |
+| 1 | The answer did not reach the agent |
 | 2 | Wrong arguments |
+| 3 | The request was answered already or has expired |
 | 4 | The Agents extension is not running |
 
 ## Where to go next

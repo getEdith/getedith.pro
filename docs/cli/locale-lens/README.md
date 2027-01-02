@@ -3,7 +3,13 @@
 [All command pages](../README.md)
 
 Locale Lens reviews Apple localization files without changing the project.
-Enable `localeLens` and run these actions with `ed invoke`.
+Enable `localeLens`, then use these commands. Scripts can also use `ed invoke`.
+
+| Command | What it does |
+| --- | --- |
+| `ed locale-lens review <project>` | Compares the translations. `--source` names the source locale and `--limit` keeps the JSON short. |
+| `ed locale-lens checklist <project>` | Prints the findings as a Markdown checklist. |
+| `ed locale-lens choose [folder]` | Lists the folders to choose from. |
 
 ```sh
 ed invoke localeLens localeLens.review --json '{"path":"/tmp/sample-project","sourceLocale":"en"}'

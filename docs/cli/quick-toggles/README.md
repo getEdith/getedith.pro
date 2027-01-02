@@ -2,8 +2,19 @@
 
 [CLI reference](../README.md)
 
-Quick Toggles has no command group of its own. Every switch and action on its
-page and Home card is an operation of the running extension, sent through
+```
+ed quick-toggles ls [--json]
+ed quick-toggles on <item> [--json]
+ed quick-toggles off <item> [--json]
+ed quick-toggles run <action> [--json]
+ed quick-toggles trash [--json]
+ed quick-toggles empty-trash --yes [--json]
+ed quick-toggles show <item> [--on page|card] [--json]
+ed quick-toggles hide <item> [--on page|card] [--json]
+ed quick-toggles move <item> --up|--down [--json]
+```
+
+Every switch and action is also an operation of the running extension, sent through
 [`ed invoke`](../invoke/README.md) with a JSON payload. Results are JSON on
 stdout; a refused request prints a JSON error on stderr and exits non-zero.
 

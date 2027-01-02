@@ -4,15 +4,18 @@ Tests a database connection through the authenticated local broker, then saves i
 
 ```
 ed database connections add <name> --product <product> [options]
+ed database connections add [name] --url=<url> [options]
 ```
 
-Supported products are `postgresql`, `sqlite`, `redis`, `valkey`, and `mongodb`.
+Supported products are `postgresql`, `mysql`, `mariadb`, `sqlite`, `redis`, `valkey`, `mongodb`, `elasticsearch`, `opensearch` and `clickhouse`. `ed database connections kinds` lists them with their standard ports.
+
+`--url` fills in the product, address, login, database and encryption, and suggests a name.
 
 Network connections default to `127.0.0.1` and the product's standard port. SQLite requires `--path`. PostgreSQL and MongoDB require `--username`. Use `--database` for a default database or Redis logical database. MongoDB authentication defaults to `admin` and can be changed with `--authentication-database`.
 
 ## Credentials
 
-Pass `--password-stdin` to read one password from standard input. The password is stored in Keychain before the broker test and is removed if the test or save fails. Passwords, secret references, and authentication sources are never printed.
+Pass `--password-stdin` to read one password from standard input. The password is stored in Keychain before the broker test and is removed if the test or save fails. A connected device passes it with `--password` or inside `--url` instead, over the encrypted connection between the devices. In a terminal prefer `--password-stdin`, which leaves no trace in the shell history. Passwords, secret references, and authentication sources are never printed.
 
 ## Safety defaults
 

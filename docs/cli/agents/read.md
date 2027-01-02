@@ -67,6 +67,7 @@ only the visible screen is available for it.
 
 ## Where to go next
 
+- [`ed agents watch`](./watch.md), follow the pane live
 - [`ed agents keys`](./keys.md), press keys in the pane
 - [`ed agents send`](./send.md), send a message
 - [`ed agents`](./README.md), the rest of this group

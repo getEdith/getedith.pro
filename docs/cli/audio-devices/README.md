@@ -16,6 +16,8 @@ per-app output. Running it without a subcommand is the same as
 | [`ed audio-devices priority`](./priority.md) | Show or set the output or microphone priority order |
 | [`ed audio-devices route`](./route.md) | Send one app to its own output, or stop |
 | [`ed audio-devices input-level`](./input-level.md) | Set the level of the microphone in use |
+| [`ed audio-devices output-level`](./output-level.md) | Set the volume of the output in use |
+| [`ed audio-devices icon`](./icon.md) | Read an app's icon as a small picture |
 
 A device is named by its id (from `--json`), its full name, or a unique part of
 its name. A name that matches more than one device exits 2 and lists the matches.

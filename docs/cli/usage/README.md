@@ -24,8 +24,12 @@ Usage page in Edith shows the same numbers and limits.
 | `ed usage summary` | Cost and tokens over a window, in total and per source |
 | `ed usage daily` | Cost and tokens per calendar day, oldest first |
 | `ed usage models` | Tokens and attributable cost per model, with unassigned provider cost shown separately |
+| `ed usage page` | The whole Usage page for one set of filters, with every filter value |
+| `ed usage day` | One day's tokens, cost, models, agents and projects |
+| `ed usage history` | Rate limit readings over time for one provider and account |
 | `ed usage projects` | Runs `ed usage projects list`, the default subcommand |
 | `ed usage projects list` | Cost and tokens per GitHub repository, most expensive first |
+| `ed usage projects tree` | One project's folders, worktrees and chats for one set of filters |
 | `ed usage projects show` | One repository with every matching folder |
 | `ed usage projects open` | Open a repository from the drilldown in the browser |
 | `ed usage projects copy-link` | Copy a repository link from the drilldown |
@@ -56,7 +60,11 @@ Usage page in Edith shows the same numbers and limits.
 - [`ed usage summary`](./summary.md)
 - [`ed usage daily`](./daily.md)
 - [`ed usage models`](./models.md)
+- [`ed usage page`](./page.md)
+- [`ed usage day`](./day.md)
+- [`ed usage history`](./history.md)
 - [`ed usage projects`](./projects.md)
+- [`ed usage projects tree`](./projects-tree.md)
 - [`ed usage projects list`](./projects-list.md)
 - [`ed usage projects show`](./projects-show.md)
 - [`ed usage projects open`](./projects-open.md)

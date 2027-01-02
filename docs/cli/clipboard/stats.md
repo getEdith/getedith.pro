@@ -44,6 +44,7 @@ ed clipboard stats [--json]
       "sizeBytes": 39936
     }
   ],
+  "capturing": true,
   "count": 1217,
   "diskBytes": 46714880,
   "largestBytes": 9227145,

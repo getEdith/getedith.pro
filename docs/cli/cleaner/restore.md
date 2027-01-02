@@ -5,6 +5,7 @@ Preview restoration of a recorded Trash item. Apply it only with `--yes`.
 ```sh
 ed cleaner restore <receipt-id>
 ed cleaner restore <receipt-id> --yes
+ed cleaner restore <receipt-id> --yes --json
 ```
 
 Find identifiers with [`history`](./history.md). The original parent folder must still exist, the item in Trash must be unchanged, and the destination must be unoccupied. Restoration uses an exclusive rename so an existing file cannot be overwritten. A successful restore removes its receipt.

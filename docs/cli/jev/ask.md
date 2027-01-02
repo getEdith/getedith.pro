@@ -1,16 +1,23 @@
 # `ed jev ask`
 
-Sends a raw System One request through the agent and prints the answers. It is
-meant for scripts and agents that want a typed decision without their own key.
+Asks one question in plain words, or sends a raw System One request with several
+typed questions for scripts and agents.
 
 ```
+ed jev ask --question <text> [--about <text>] [--option <text> ...] [--json]
 ed jev ask [--request <file>|-] [--json]
 ```
+
+Without `--option` the answer is how likely yes is. With two or more it is the
+option Jev picks and how likely each one is. The answer is named `answer`.
 
 ## Options
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
+| `--question <text>` | text | none | One question; `--request` is then ignored |
+| `--about <text>` | text | empty | What Jev should know to answer it. Repeat it to pass a long text in parts |
+| `--option <text>` | text, repeatable | none | An answer to choose from |
 | `--request <file>` | path, or `-` for stdin | `-` | The request document |
 | `--json` | flag | off | Emit JSON on stdout |
 

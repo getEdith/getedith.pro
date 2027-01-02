@@ -5,6 +5,7 @@ Clear caches, history and leftovers on this Mac in one go while sign-ins, passwo
 ```sh
 ed cleaner reset plan --level light
 ed cleaner reset plan --level deep --include browserHistory --json
+ed cleaner reset plan --level light --totals --json
 ed cleaner reset plan --level full --include documents
 ed cleaner reset apply <plan-id>
 ed cleaner reset apply <plan-id> --permanent

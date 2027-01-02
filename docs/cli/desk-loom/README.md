@@ -2,9 +2,23 @@
 
 [CLI reference](../README.md)
 
-Desk Loom saves and restores named desks of app windows. Enable `deskLoom`,
-then use [ed invoke](../invoke/README.md). Every payload is a JSON object, and
-desk operations take a `deskID` from the `desks` list in any snapshot.
+Desk Loom saves and restores named desks of app windows. Enable `deskLoom` first.
+
+| Command | What it does |
+| --- | --- |
+| `ed desk-loom ls` | Lists the saved desks and the last restore. Runs by default. |
+| `ed desk-loom save [name]` | Saves the open windows; `--replace <desk>` replaces a desk after `--yes`, `--brightness` keeps the display brightness. |
+| `ed desk-loom preview <desk>` | Shows which windows a restore would move. |
+| `ed desk-loom restore <desk>` | Puts the windows back. |
+| `ed desk-loom rename <desk> <name>` | Renames a desk. |
+| `ed desk-loom automatic <desk>` | Restores by itself with `--connect on` or `--wake on`. |
+| `ed desk-loom delete <desk>` | Forgets a desk after `--yes`. |
+| `ed desk-loom dismiss` | Clears the preview. |
+| `ed desk-loom displays` | Shows the brightness of each display. |
+| `ed desk-loom brightness <display> <percent>` | Sets the brightness of a display. |
+
+Scripts can also use [ed invoke](../invoke/README.md). Every payload is a JSON
+object, and desk operations take a `deskID` from the `desks` list in any snapshot.
 
 ```sh
 ed invoke deskLoom deskLoom.read

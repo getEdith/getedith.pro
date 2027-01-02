@@ -18,12 +18,13 @@ exits 0. `list` is an alias for `ls`.
 
 ## `--json` shape
 
-A top-level object with `hosts`, `agents`, `spaces` and `stopped`. Host keys are `agentsEngine`, `error`,
+A top-level object with `hosts`, `agents`, `spaces`, `groupsBySpace` and `stopped`. Host keys are `agentsEngine`, `error`,
 `id`, `local` and `name`. Agent keys are `accountID`, `command`,
 `continuesIn`, `cwd`, `id`, `kind`, `local`, `machine`, `machineName`, `pane`,
 `restartable`, `session`, `snoozed`, `snoozedUntil`, `snoozedUntilFinished`,
 `status`, `terminal`, `title` and `workspace`. Object keys are sorted. `error` is `null` when the host answered.
 
+`groupsBySpace` is true when the Agents page groups the list by space.
 `agents` and `spaces` follow the order of the sidebar on the Agents page. A space
 is `<machine id>|<title>`, and agents without a workspace are in `Unassigned`.
 `snoozedUntil` is `null` when the agent is awake, or sleeps until it finishes or
@@ -59,6 +60,7 @@ as `--kind` of [`ed agents restart`](./restart.md).
       "workspace": "storefront"
     }
   ],
+  "groupsBySpace": false,
   "hosts": [
     {
       "agentsEngine": false,
@@ -75,6 +77,15 @@ as `--kind` of [`ed agents restart`](./restart.md).
 `status` is one of `blocked`, `working`, `unknown`, `done`, `idle`. `kind` is
 the label the Agents page uses: Claude Code, Codex, OpenCode, Cursor Agent,
 Copilot CLI, or the raw Herdr name if it is none of those.
+
+`problem` is set while an agent did not start as it should: `account` when its
+login failed or the account is signed out, `input` when it asks for something
+before it can start, `start` for everything else. `account` names the Claude
+account, `helpers` lists the subagents that are running now, when session
+activity is connected, and `continuesIn` lists the agents that can take the
+conversation over. `terminal` is true for a plain terminal. `stopped` lists
+agents that were running when a machine was last seen and can be
+[restored](./restore.md).
 
 The human form is a five column table, `MACHINE`, `KIND`, `STATUS`, `PANE`,
 `TITLE`. An empty list prints a note on stderr and nothing on stdout, and still

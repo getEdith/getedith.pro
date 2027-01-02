@@ -9,7 +9,9 @@
 | [`ed code-stats status`](./status.md) | Shows the folder, schedule, last refresh and live progress. |
 | [`ed code-stats run`](./run.md) | Refreshes the mirror and recounts your commits. |
 | [`ed code-stats cancel`](./cancel.md) | Cancels the refresh in progress. |
-| [`ed code-stats report`](./report.md) | Prints the report for 30 days, 90 days, a year or all time. |
+| [`ed code-stats report`](./report.md) | Prints the report for a range of days. |
+| [`ed code-stats page`](./page.md) | Prints the whole page for one set of filters, with every filter value. |
+| [`ed code-stats include`](./include.md) | Counts or leaves out forks, archived repositories or an account. |
 | [`ed code-stats folder`](./folder.md) | Chooses the folder that holds the mirror. |
 | [`ed code-stats schedule`](./schedule.md) | Chooses a manual, hourly, daily or weekly refresh. |
 | [`ed code-stats identity`](./identity.md) | Lists, adds and removes the identities counted as you. |

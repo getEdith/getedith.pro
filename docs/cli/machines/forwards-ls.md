@@ -44,6 +44,7 @@ A top-level array, empty when there are none:
     "id": "9017538C-E5A7-433A-9CCC-3BB55B7B57AA",
     "index": 1,
     "localPort": 3000,
+    "open": true,
     "remoteHost": "localhost",
     "remotePort": 3000,
     "spec": "127.0.0.1:3000:localhost:3000",

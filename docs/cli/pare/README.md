@@ -20,6 +20,14 @@ need the Pare extension on and Edith running. `ed pare` with nothing after it is
 | [`ed pare clear`](./clear.md) | Clears the finished batch from the list. |
 | [`ed pare settings`](./settings.md) | Shows the saved settings. |
 | [`ed pare set`](./set.md) | Changes the saved settings. |
+| `ed pare again` | Optimizes the last batch again and returns. |
+| `ed pare share shelf\|archive` | Adds the finished copies to the Shelf, or packs them into a ZIP file that stays for a day. |
+| `ed pare browse [folder]` | Lists folders and files, or only folders with `--folders`. |
+| `ed pare picture <file> --side 320` | Reads a small preview of an image. |
+| `ed pare part <file> --offset 0` | Reads up to 512 KB of a file. |
+
+`ed pare optimize --no-wait` starts a batch and returns; `ed pare status` follows
+it. Every command takes `--json`. Edith on an iPhone uses these.
 
 ## What lossless means here
 

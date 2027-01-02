@@ -10,6 +10,8 @@ pickers.
 | Command | Purpose |
 | --- | --- |
 | [validate](./validate.md) | Report every problem with its property path as Markdown or JSON. |
+| `ed schema-check markdown SCHEMA DOCUMENT...` | Prints the same report as Markdown and exits 0. |
+| `ed schema-check choose [folder]` | Lists the folders and JSON files to choose from. |
 
 Schemas and the documents they check are read from local files only; remote
 `$ref` URLs are not fetched.

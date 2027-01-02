@@ -28,6 +28,7 @@ the Agents extension.
 | `ed agents defaults set <kind>` | Change those launch defaults for one kind |
 | `ed agents send <pane> <message>` | Type a message now, when the agent finishes, or at a time |
 | `ed agents read <pane>` | What the agent's terminal shows, with colors |
+| `ed agents watch` | Follow an agent's terminal live, for another program to draw |
 | `ed agents keys <pane> <key>...` | Press keys, or type text without Return, after `--yes` |
 | `ed agents hooks` | Messages waiting for an agent to finish |
 | `ed agents new <kind>` | Start an agent in a space, a folder or a new worktree |
@@ -39,10 +40,17 @@ the Agents extension.
 | `ed agents restore <id>...` | Start agents again that stopped with their machine |
 | `ed agents forget <id>...` | Stop offering to restore them |
 | `ed agents order <id>` | Move an agent or a space in the list |
+| `ed agents grouping on` | Group the list by space, or show it flat with `off` |
 | `ed agents upload <name>` | Hand a file to an agent's machine in parts |
 | `ed agents snooze <pane>...` | Hide agents from the list until later |
 | `ed agents wake <pane>...` | Bring snoozed agents back |
 | `ed agents restart <pane>` | Quit an agent and resume its conversation after `--yes` |
+| `ed agents order <id>` | Move an agent or a space in the list |
+| `ed agents approvals` | Permission requests, and their answers |
+| `ed agents restore <id>...` | Start agents again that stopped with their machine |
+| `ed agents forget <id>...` | Stop offering to restore them |
+| `ed agents accounts` | The Claude accounts, their state and limits |
+| `ed agents connections` | How Edith watches agents |
 | `ed agents close <pane>` | Quit an agent and close its pane after `--yes` |
 | `ed agents layout` | Tabs, saved layouts, and agent terminals in the Edith window |
 | `ed agents select` | Show one tab in the Edith window |
@@ -74,6 +82,7 @@ do not need that window.
 - [`ed agents defaults`](./defaults.md)
 - [`ed agents send`](./send.md)
 - [`ed agents read`](./read.md)
+- [`ed agents watch`](./watch.md)
 - [`ed agents keys`](./keys.md)
 - [`ed agents hooks`](./hooks.md)
 - [`ed agents new`](./new.md)
@@ -83,11 +92,17 @@ do not need that window.
 - [`ed agents approvals`](./approvals.md)
 - [`ed agents restore`](./restore.md)
 - [`ed agents order`](./order.md)
+- [`ed agents grouping`](./grouping.md)
 - [`ed agents upload`](./upload.md)
 - [`ed agents snooze`](./snooze.md)
 - [`ed agents wake`](./wake.md)
 - [`ed agents restart`](./restart.md)
 - [`ed agents close`](./close.md)
+- [`ed agents order`](./order.md)
+- [`ed agents approvals`](./approvals.md)
+- [`ed agents restore`](./restore.md)
+- [`ed agents accounts`](./accounts.md)
+- [`ed agents connections`](./connections.md)
 - [`ed agents layout`](./layout.md)
 - [`ed agents layout save`](./layout-save.md)
 - [`ed agents layout delete`](./layout-delete.md)

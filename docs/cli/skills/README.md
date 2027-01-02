@@ -19,6 +19,7 @@ nothing after it is `ed skills ls`.
 | `ed skills ls` | Lists library skills and detected agents. |
 | `ed skills preview <id>` | Prints the skill body. |
 | `ed skills copy <id>` | Prints the complete Markdown, or copies it with `--clipboard`. |
+| `ed skills select` | Chooses the agents that skills are installed into. |
 | `ed skills install <id>` | Previews an install, or writes the skill with `--yes`. |
 
 `ed skills list` is the same command as `ed skills ls`.
@@ -28,6 +29,7 @@ nothing after it is `ed skills ls`.
 - [`ed skills ls`](./ls.md)
 - [`ed skills preview`](./preview.md)
 - [`ed skills copy`](./copy.md)
+- [`ed skills select`](./select.md)
 - [`ed skills install`](./install.md)
 
 ## Exit codes

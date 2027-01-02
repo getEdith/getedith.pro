@@ -188,9 +188,9 @@ parser reads it as a missing value and exits 2 for that reason instead.
 whole `host` object on every line so each line stands alone for `jq -c`, `head`
 or a pipe. Without `--follow` you get a single pretty document.
 
-The collector also emits a slower record carrying filesystems, temperatures,
-battery and GPU. `ed machines metrics` decodes and discards it, so those never
-appear here even though the app's Machines view shows them.
+The collector also emits a slower record. With `--json` it appears as
+`hardware`, holding `filesystems`, `temperatures`, `fans`, `battery`, `gpu` and
+`platformProfile`. The text form leaves it out.
 
 `ed menu-bar-stats stats` is the same report for the Mac you are typing on, in the same
 shape, so a script can treat local and remote the same way.

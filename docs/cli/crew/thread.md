@@ -22,16 +22,17 @@ while the agent works wait in the thread's queue and go out one by one.
 | `item <id> <item-id>` | One field of an item in full, such as a long command output, page by page |
 | `launch` | Start a new thread with a first message |
 | `send <id>` | Send a message to a thread |
+| `attach <name>` | Send one file in parts, for the next message |
 | `wait <id>` | Wait until the thread is idle, needs you, or is done |
 | `interrupt <id>` | Stop the turn the agent is working on and keep the thread |
 | `stop <id>` | End the agent's session and keep the thread; the next message starts a new one. Needs `--yes` |
 | `respond <id> <request-id>` | Answer an approval request or a question |
 | `requests [<id>]` | Approvals and questions waiting on you, in one thread or all |
-| `queue <verb> <id> [<run>]` | The messages waiting in a thread's queue. The verb is `ls`, `edit`, `rm` or `resume` |
+| `queue <verb> <id> [<run>]` | The messages waiting in a thread's queue. The verb is `ls`, `edit`, `move`, `send`, `rm` or `resume` |
 | `fork <id>` | Copy a thread into a new one, whole or up to a run |
 | `rollback <id>` | Undo a thread back to before a run, and its files with `--files`. Needs `--yes` |
 | `compact <id>` | Summarize the thread's history so the agent has room to keep going |
-| `update <id>` | Rename, pin or unpin a thread, or change its account or model |
+| `update <id>` | Rename, pin or unpin a thread, mark it read, or change its account, model or permissions |
 | `archive <id>`, `unarchive <id>` | Move a thread out of the list, or back |
 | `rm <id>` | Delete a thread. Needs `--yes` |
 | `search <query>` | Search messages and work across threads |
@@ -86,19 +87,34 @@ full output, are shortened in a page; `item` returns them in full.
 | `--machine <id>` | The machine to run on. Default: this Mac |
 | `--title <text>` | The thread's title |
 | `--attach <file>` | Attach a file or an image. Repeat for more |
-| `--message <text>` | The first message. `--message -` reads it from stdin. Required |
+| `--attachment <id>` | Add a file sent before with `attach`. Repeat for more |
+| `--message <text>` | The first message. `--message -` reads it from stdin. Repeat it to pass a long text in parts. Required |
 
 ## `send` options
 
 | Name | What it does |
 | --- | --- |
-| `--message <text>` | The message. `--message -` reads it from stdin. Required |
+| `--message <text>` | The message. `--message -` reads it from stdin. Repeat it to pass a long text in parts. Required |
 | `--queue` | Wait until the current turn ends, even if the agent could take it now |
 | `--steer` | Hand it to the agent during the current turn, where the agent supports it |
 | `--attach <file>` | Attach a file or an image. Repeat for more |
+| `--attachment <id>` | Add a file sent before with `attach`. Repeat for more |
 
 Without `--queue` or `--steer`, a message to an idle thread starts a turn, and a
 message to a working thread waits in the queue.
+
+## `attach` options
+
+A connected device sends a file with `attach` in parts, then names it in `send`
+or `launch`.
+
+| Name | What it does |
+| --- | --- |
+| `--thread <id>` | The thread the file is for. Leave out for a new thread |
+| `--upload <id>` | The `upload_id` the part before returned |
+| `--offset <bytes>` | Where this part starts. Default: 0 |
+| `--data <base64>` | The part, at most 1 MB. Repeat it to pass it in pieces |
+| `--last` | The last part. It returns the `attachment_id` |
 
 ## `wait` options
 
@@ -115,15 +131,16 @@ waits on you exits 0.
 
 | Name | What it does |
 | --- | --- |
-| `--allow` | Allow the request once |
+| `--allow` | Allow the request |
+| `--for once\|thread\|always` | How long `--allow` counts: this once (the default), for the rest of this thread, or always, where the agent offers it |
 | `--deny` | Deny it |
-| `--answer <text>` | Answer a question. For a form with a single field, fills in that field |
+| `--answer <text>` | Answer a question. Repeat it to pass a long text in parts. For a form with a single field, fills in that field |
 | `--field <name>=<value>` | Fill in one field of a form and send it. Repeat it for each field. The value is read as the form expects: `true` or `false` for a yes/no field, a number for a number field, a comma-separated list for a list field, and text otherwise |
 
 `respond` works from the command line, not through MCP, so an agent has no tool to
 approve its own requests.
 
-Pass one of `--allow`, `--deny`, `--answer` or `--field`. Fields you leave out keep the form's defaults. `ed crew thread requests <id>` shows a form's fields.
+Pass one of `--allow`, `--deny`, `--answer` or `--field`. Fields you leave out keep the form's defaults. When a request asks several questions, pass one `--field <question-id>=<answer>` for each answer. `ed crew thread requests <id>` shows a form's fields.
 
 ## `queue` verbs
 
@@ -131,6 +148,8 @@ Pass one of `--allow`, `--deny`, `--answer` or `--field`. Fields you leave out k
 | --- | --- |
 | `ls <id>` | The messages waiting in the queue |
 | `edit <id> <run> --message <text>` | Change a waiting message. `--message -` reads the new text from stdin. Needs `--yes` |
+| `move <id> <run> --position <n>` | Put a waiting message in another place, counted from 1 |
+| `send <id> <run>` | Hand a waiting message to the agent now, where the agent supports it |
 | `rm <id> <run>` | Remove a waiting message. Needs `--yes` |
 | `resume <id>` | Send the queue again after it paused |
 
@@ -141,7 +160,7 @@ Pass one of `--allow`, `--deny`, `--answer` or `--field`. Fields you leave out k
 | `fork` | `--at <run>` copies the thread up to that run |
 | `rollback` | `--to <run>` is required. `--files` also puts the files back the way they were before that run. Files that could not be put back are listed |
 | `rm` | `--remove-worktree` also removes the thread's worktree |
-| `update` | `--title <text>`, `--pin`, `--unpin`, `--account <id>`, `--model <id>` |
+| `update` | `--title <text>`, `--pin`, `--unpin`, `--read`, `--account <id>`, `--model <id>`, `--effort <level>`, `--permission <mode>`, `--plan true\|false`. The last five count from the next turn |
 | `search` | `--limit <n>`, at most this many matches, 50 by default |
 | `transcript` | `--format md\|json`, default `md` |
 | `diff` | `--run <run>` for one run. `--scope turn\|uncommitted\|branch` picks the last turn, changes not committed yet, or the whole branch |

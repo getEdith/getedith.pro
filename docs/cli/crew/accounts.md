@@ -26,6 +26,7 @@ so two accounts of the same agent never share a login.
 | `test <id>` | Check that the account works and list its models |
 | `default <provider> <id>` | Make this the account new threads of that agent use |
 | `limits [<id>]` | Usage and reset times for one account, or all. `--refresh` asks the agent for fresh numbers |
+| `enable <id>`, `disable <id>` | Turn an account on again, or off without removing it |
 | `import-agents` | Bring in the Claude accounts saved in the Agents extension, once |
 
 ## `add` options

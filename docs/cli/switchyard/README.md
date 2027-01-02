@@ -2,12 +2,29 @@
 
 [CLI reference](../README.md)
 
-Switchyard runs local rules: a trigger, optional conditions and a sequence of steps. Enable `switchyard`, then use [ed invoke](../invoke/README.md). Every payload is a JSON object, and rule operations take an `id` from the `configuration.rules` list in any snapshot.
+Switchyard runs local rules: a trigger, optional conditions and a sequence of steps. Rules are written on the Switchyard page; these commands show, run and pause them.
+
+| Command | What it does |
+| --- | --- |
+| `ed switchyard ls` | Lists the rules and running timers. Runs by default. |
+| `ed switchyard history` | Shows what recent runs did, newest first. `--limit` takes 1 to 200. |
+| `ed switchyard show [<id>]` | Prints one rule in full with its revision and everything it can choose from, or an empty rule. |
+| `ed switchyard save` | Adds the rule object that `show` prints, or saves changes to it with `--revision`, after `--yes`. |
+| `ed switchyard try` | Checks a rule object without running its steps or saving it. |
+| `ed switchyard actions`, `shortcuts` | Lists the actions and shortcuts a rule can run. |
+| `ed switchyard apps`, `app-icon`, `choose` | Lists apps, one app's icon and folders for the rule form. |
+| `ed switchyard run <id>` | Runs the steps of a rule after `--yes`. |
+| `ed switchyard cancel <id>` | Stops a running rule before its next step. |
+| `ed switchyard on <id>`, `off <id>` | Turns a rule on or off. |
+| `ed switchyard pause`, `resume` | Pauses or resumes every rule. |
+| `ed switchyard cancel-timer <name>` | Cancels a named timer. |
+| `ed switchyard delete <id>` | Deletes a rule after `--yes`. |
+| `ed switchyard clear` | Clears the run history after `--yes`. |
+
+Every command takes `--json`. Writing, importing and exporting rules goes through [ed invoke](../invoke/README.md). Every payload is a JSON object, and rule operations take an `id` from the `configuration.rules` list in any snapshot.
 
 ```sh
 ed invoke switchyard switchyard.read
-ed invoke switchyard switchyard.run --json '{"id":"<rule id>"}'
-ed invoke switchyard switchyard.pause --json '{"paused":true}'
 ed invoke switchyard switchyard.export > rules.json
 ```
 

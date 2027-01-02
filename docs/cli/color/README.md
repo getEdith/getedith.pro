@@ -20,6 +20,7 @@ returns once the request is sent, while the pick finishes on the desktop.
 | --- | --- |
 | `ed color` | Runs `ed color ls`, which is the default subcommand. |
 | `ed color pick` | Requests the system colour sampler from the running menu bar app. |
+| `ed color add` | Adds a colour given as six hex digits to the history. |
 | `ed color ls` | Lists picked colours, newest first, as a table or as one chosen format per line. |
 | `ed color copy` | Copies one numbered swatch using its configured or requested format. |
 | `ed color clear` | Previews forgetting every picked colour; `--yes` applies it. |
@@ -30,6 +31,7 @@ is the same command as `ed color ls`.
 ## Commands
 
 - [`ed color pick`](./pick.md)
+- [`ed color add`](./add.md)
 - [`ed color ls`](./ls.md)
 - [`ed color copy`](./copy.md)
 - [`ed color clear`](./clear.md)
@@ -90,7 +92,7 @@ picking is an app request and uses exit 4 when it cannot be delivered.
   the switch: turning the extension off stops new colours being recorded and
   leaves the ones already there readable.
 - `ed color ls --format hex --limit 8` prints the last eight picks in hex.
-- `--help` works on the group and on all four verbs, prints on stdout and exits 0.
+- `--help` works on the group and on all its verbs, prints on stdout and exits 0.
 - `ed color pick` is safe to request without a TTY because it never reads stdin,
   but the sampler still requires a person at the logged-in desktop.
 - Completion knows this group: `ed color ls --format <TAB>` offers `hex`,

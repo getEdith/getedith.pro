@@ -28,7 +28,8 @@ expanding 12 keywords
   "excludedApps": ["com.example.chat"],
   "expanded": 3,
   "keywords": 12,
-  "message": null
+  "message": null,
+  "protectedApps": ["Keychain Access", "Passwords"]
 }
 ```
 

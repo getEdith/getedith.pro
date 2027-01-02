@@ -7,7 +7,8 @@ replaces one field and everything you leave out is untouched.
 ed machines edit <machine> [--name <n>] [--host <h>] [--port <n>] [--user <u>]
                            [--key <path>] [--agent] [--mac <address>]
                            [--password-stdin | --key-passphrase-stdin]
-                           [--sudo-password-stdin | --forget-sudo-password] [--json]
+                           [--sudo-password-stdin | --forget-sudo-password]
+                           [--clipboard-sync | --no-clipboard-sync] [--json]
 ```
 
 ## Arguments
@@ -31,6 +32,7 @@ ed machines edit <machine> [--name <n>] [--host <h>] [--port <n>] [--user <u>]
 | `--key-passphrase-stdin` | flag | off | Read the key file's passphrase from stdin and store it. |
 | `--sudo-password-stdin` | flag | off | Read this account's sudo password from stdin and store it in the keychain. It is what `power reboot`, `power shutdown` and the unit verbs use to become root. Cannot be combined with `--forget-sudo-password`. |
 | `--forget-sudo-password` | flag | off | Delete the stored sudo password. The privileged verbs go back to trying `sudo -n` and plain `systemctl`. |
+| `--clipboard-sync`, `--no-clipboard-sync` | flag | unchanged | Copy on one machine and paste on the other. Turning it on installs or repairs the background service on both machines before the change is saved, and needs sign-in with SSH keys. |
 | `--json` | flag | off | Emit JSON on stdout instead of the confirmation block. |
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
@@ -47,6 +49,7 @@ ed machines edit shed --host 198.51.100.9 --port 2222
 ed machines edit shed --key ~/.ssh/id_ed25519
 ed machines edit shed --agent
 ed machines edit shed --mac ""
+ed machines edit shed --clipboard-sync
 printf '%s' "$PHRASE" | ed machines edit shed --key ~/.ssh/id_ed25519 --key-passphrase-stdin
 printf '%s' "$SUDO" | ed machines edit shed --sudo-password-stdin
 ed machines edit shed --forget-sudo-password

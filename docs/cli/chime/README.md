@@ -24,6 +24,15 @@ ed chime cancel 1a2b3c4d
 | `ed chime snooze <id>` | Moves a scheduled or overdue reminder to `--for` from now, 5 minutes by default. |
 | `ed chime done <id>` | Completes a reminder (alias `complete`). |
 | `ed chime cancel <id>` | Cancels a reminder without completing it. |
+| `ed chime show` | Everything at once: active reminders, the history, whether notifications are on, and the limit. |
+| `ed chime edit <id>` | Changes `--title`, `--at`, `--folder`, or `--owner` with `--action`. `--no-folder` and `--no-action` remove an attachment. |
+| `ed chime pause <id>`, `ed chime resume <id>` | Holds a scheduled reminder and continues it with the time that was left. |
+| `ed chime repeat <id>` | Adds a finished reminder again, `--in` 10 minutes by default. |
+| `ed chime clear --yes` | Removes completed and cancelled reminders. Without `--yes` it only says how many. |
+| `ed chime open <id>` | Shows the attached folder or runs the attached action on this Mac. |
+| `ed chime export <id>` | Copies the reminder to your default list in Apple Reminders. |
+| `ed chime actions` | Actions running extensions offer, with the owner and ID to attach. |
+| `ed chime folders [path]` | Folders on this Mac, for choosing one to attach from an iPhone. |
 
 An ID is the full reminder UUID or its first 4 or more characters, as `ls`
 prints them. Durations combine numbers with `s`, `m`, `h` or `d` units, such as

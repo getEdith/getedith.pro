@@ -39,6 +39,7 @@ For the machinery behind these commands, start at
 | `ed memory search <query>` | Searches indexed memory with hybrid retrieval. |
 | `ed memory index` | Embeds episodes that are waiting to be indexed. |
 | `ed memory ingest <path>` | Sends a note, recording, photo, video or PDF, or a folder of them, to the backend. |
+| `ed memory note <text>` | Remembers a note you type. |
 | `ed memory episodes` | Lists recent episodes, newest first. |
 | `ed memory episode <id>` | Reads one episode in full, body included. |
 | `ed memory sync <connector>` | Pulls GitHub observations or Notion pages. |
@@ -93,6 +94,7 @@ For the machinery behind these commands, start at
 - [`ed memory search`](./search.md)
 - [`ed memory index`](./index.md)
 - [`ed memory ingest`](./ingest.md)
+- [`ed memory note`](./note.md)
 - [`ed memory episodes`](./episodes.md)
 - [`ed memory sync`](./sync.md)
 - [`ed memory observations`](./observations.md)

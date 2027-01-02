@@ -18,12 +18,15 @@ its Cancel button does. `ed studio reveal report.pdf` and
 | Command | What it does |
 | --- | --- |
 | `ed studio` | Runs `ed studio tools`, the default subcommand. |
+| [`ed studio status`](./status.md) | Shows files, projects, recent results, workflows and running work. |
+| [`ed studio begin <tool> <files...>`](./begin.md) | Starts a tool, workflow or project export and returns at once. |
+| [`ed studio picture`, `part` and `browse`](./transfer.md) | Read previews, file parts and folders for another device. |
 | [`ed studio tools`](./tools.md) | Lists every tool, optionally only those for one kind of file. |
 | [`ed studio info <tool>`](./info.md) | Shows what a tool does and every setting it takes. |
 | [`ed studio fonts`](./fonts.md) | Lists installed font faces for font proof sheets. |
 | [`ed studio compare-folders <left> <right>`](./compare-folders.md) | Compares two folders recursively and lists what changed. |
 | [`ed studio run <tool> <files...>`](./run.md) | Runs a tool and saves the results. Image and PDF pixel editing stays here. |
-| `ed studio cancel` | Cancels the run the Studio window started. |
+| `ed studio cancel [--id <id>]` | Cancels the run the Studio window started, or one piece of work from `status`. |
 | `ed studio reveal <files...>` | Selects result files in Finder. |
 | `ed studio open <files...>` | Opens result files in their default apps. |
 | `ed studio record sources` | Lists displays and windows that can be recorded. |

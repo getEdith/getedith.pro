@@ -13,6 +13,7 @@ application duration does not.
 ## Commands
 
 - [`ed attention status`](./status.md)
+- [`ed attention page`](./page.md)
 - [`ed attention summary`](./summary.md)
 - [`ed attention breakdown`](./breakdown.md)
 - [`ed attention agents`](./agents.md)
@@ -26,6 +27,7 @@ application duration does not.
 - `ed attention extension install`
 - `ed attention extension open`
 - `ed attention extension token`
+- [`ed attention settings`](./settings.md)
 - [`ed attention backup`](./backup.md)
 - [`ed attention restore`](./restore.md)
 

@@ -2,8 +2,29 @@
 
 [CLI reference](../README.md)
 
-Enable `launchweave`, then use [ed invoke](../invoke/README.md). Launchweave
-opens project presets of apps, folders, links, scripts and Edith actions.
+Launchweave opens project presets of apps, folders, links, scripts and Edith
+actions. Enable `launchweave` first.
+
+| Command | What it does |
+| --- | --- |
+| `ed launchweave ls` | Lists the presets, the default apps and the last launch. Runs by default. |
+| `ed launchweave show <preset>` | Shows the resources, notes and tasks of a preset. |
+| `ed launchweave start <preset>` | Opens the start resources. |
+| `ed launchweave finish <preset>` | Runs the finish resources after `--yes`. |
+| `ed launchweave open <preset> <resource>` | Opens one resource. |
+| `ed launchweave retry <preset>` | Opens what did not open in the last launch. |
+| `ed launchweave cancel` | Cancels the running launch. |
+| `ed launchweave save <json>` | Adds or replaces a preset. |
+| `ed launchweave move <preset>` | Moves a preset up, or down with `--down`. |
+| `ed launchweave defaults` | Sets the default `--terminal` and `--file-manager`. |
+| `ed launchweave actions` | Lists the Edith actions a preset can run. |
+| `ed launchweave delete <preset>` | Deletes a preset after `--yes`. |
+| `ed launchweave choose [folder]` | Lists the folders and files to choose from. |
+| `ed launchweave apps` | Lists the installed apps to choose from. |
+| `ed launchweave icon <app>` | Reads the icon of an app as a small picture. |
+
+`start`, `open` and `retry` preview until `--yes` when a resource runs code.
+Scripts can also use [ed invoke](../invoke/README.md).
 
 ## Save, open and retry a preset
 

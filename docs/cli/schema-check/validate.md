@@ -42,7 +42,7 @@ through references), `schemaLocation` (the file and pointer to edit), `message`
 and, for `anyOf` and `oneOf`, the first `causes` from each option.
 
 The command exits 0 when every document is valid and 1 when the schema or any
-document fails. Reports list at most 200 problems per document, 1,500 problems
+document fails. With `--exit-zero` it exits 0 in both cases. Reports list at most 200 problems per document, 1,500 problems
 with their causes across all documents and 200 schema problems, shorten long
 paths and messages, and set `truncated` when anything is left out. A document
 whose problems were left out is still reported as invalid. Reports contain no

@@ -2,10 +2,27 @@
 
 [CLI reference](../README.md)
 
-Enable `crossway`, then use [ed invoke](../invoke/README.md). Crossway decides
-which browser opens links in Edith. A caller's explicit destination wins, then
-the chooser, the Option destination, the source's project, the first matching
-rule and finally the primary destination.
+Enable `crossway` first. Crossway decides which browser opens links in Edith. A
+caller's explicit destination wins, then the chooser, the Option destination,
+the source's project, the first matching rule and finally the primary
+destination.
+
+| Command | What it does |
+| --- | --- |
+| `ed crossway ls` | Shows the settings, rules, projects and browsers. Runs by default; `--refresh` looks for browsers again. |
+| `ed crossway set <json>` | Changes the settings that are given and keeps the rest. |
+| `ed crossway rule <json>` | Adds a rule or replaces it by `id`. |
+| `ed crossway move-rule <rule>` | Moves a rule up, or down with `--down`. |
+| `ed crossway remove-rule <rule>` | Removes a rule after `--yes`. |
+| `ed crossway project <json>` | Adds a project or replaces it by `id`. |
+| `ed crossway remove-project <project>` | Removes a project and its rules after `--yes`. |
+| `ed crossway preview <link>` | Shows where a link would open; `--source` is `edith` or `launcher`. |
+| `ed crossway open <link>` | Opens a link on this Mac. |
+| `ed crossway launch <project>` | Opens the links of a project on this Mac. |
+| `ed crossway apps` | Lists the installed apps to choose from. |
+| `ed crossway icon <app>` | Reads the icon of an app as a small picture. |
+
+Scripts can also use [ed invoke](../invoke/README.md).
 
 ## Preview, save and open
 

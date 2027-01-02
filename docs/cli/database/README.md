@@ -15,6 +15,8 @@ The bare command runs `ed database connections`, which in turn runs
 | `ed database` | Runs the default connection listing. |
 | [`ed database connections`](./connections.md) | Lists connections by default or selects one by UUID. |
 | [`ed database connections add`](./connections-add.md) | Tests and saves a connection with credentials stored in Keychain. |
+| `ed database connections kinds` | Lists the database types a connection can use and what each one needs. |
+| `ed database connections choose` | Lists the folders and SQLite files you can choose. |
 | [`ed database connections list`](./connections-list.md) | Lists bounded saved connection summaries with server-side filters. |
 | [`ed database connections get`](./connections-get.md) | Shows one saved connection without credentials or secret references. |
 | `ed database connections test` | Tests one saved connection through the broker. |
@@ -32,6 +34,13 @@ The bare command runs `ed database connections`, which in turn runs
 | [`ed database capabilities`](./capabilities.md) | Shows the shared capability report, optionally refreshing discovery. |
 | `ed database connect` | Opens a broker session for one saved connection. |
 | `ed database disconnect` | Closes a broker session. |
+| `ed database tables` | Lists the tables, views, collections or indexes of a connection by schema or database. |
+| `ed database rows` | Reads one page of rows by default. |
+| `ed database rows list` | Reads rows with filters, sorts or a read query, and leaves out the columns hidden on the Database page. |
+| `ed database rows columns` | Lists, shows, hides or moves the columns of the Database page. |
+| `ed database rows show` | Shows one row and its editable fields, or the fields of a new row. |
+| `ed database rows preview` | Reviews a new, changed or deleted row and keeps the change until the review expires. |
+| `ed database rows apply` | Applies a reviewed change with its confirmation text. |
 | `ed database browse` | Reads one bounded page from a database object. |
 | `ed database query` | Executes one bounded read query. |
 | `ed database mutations` | Builds, previews, applies, and reconciles guarded mutations. |
@@ -70,6 +79,21 @@ results exit 1 with an empty stdout so automation cannot mistake incomplete
 data for a complete result. Warnings for an otherwise complete result remain
 visible on stderr. MCP tool responses preserve their explicit status,
 completeness, warnings, and partial failures in the structured response.
+
+## Rows as on the page
+
+`tables` and `rows` work like the Database page. They open the connection and its
+machine forward first, use the page's filters and leave out the columns hidden
+there. Rows are named by a short key that carries no data. A row whose key column
+is hidden can be read but not changed.
+
+`rows columns` lists every column of a table with its place and whether it is shown.
+`--show`, `--hide`, `--show-all`, `--hide-all` and `--move` with `--to` change the
+same choice as the Columns menu of the page, and one column always stays visible.
+
+A change takes two steps. `rows preview` returns the review of the page with an id
+and the confirmation text, and `rows apply` runs exactly that change. The review
+stays in Edith and is gone when it expires, is used once or Edith restarts.
 
 ## Exit codes
 

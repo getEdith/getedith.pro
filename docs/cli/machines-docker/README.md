@@ -37,6 +37,7 @@ being the usual example.
 | `ed machines docker logs` | Streams one container's logs, with timestamps. |
 | `ed machines docker inspect` | Reads structured image, command, environment, mount and network details. |
 | `ed machines docker top` | Reads the processes running inside a container. |
+| `ed machines docker files` | Lists a folder inside a running container. |
 | `ed machines docker open` | Opens one browser-reachable published TCP port. |
 | `ed machines docker start` | Starts one or more containers. |
 | `ed machines docker stop` | Stops one or more containers, with a 10 second grace period. |
@@ -89,6 +90,7 @@ and exit 0.
 - [`ed machines docker logs`](./logs.md)
 - [`ed machines docker inspect`](./inspect.md)
 - [`ed machines docker top`](./top.md)
+- [`ed machines docker files`](./files.md)
 - [`ed machines docker start`](./start.md)
 - [`ed machines docker stop`](./stop.md)
 - [`ed machines docker restart`](./restart.md)

@@ -1,6 +1,6 @@
 # `ed attention rules`
 
-Export and import complete attention rules and categories. Rules can match apps,
+Add, change, export and import attention rules and categories. Rules can match apps,
 domains, URL prefixes, title keywords, context tags and browser profile labels.
 Your configuration applies to existing history as well as future activity.
 
@@ -8,6 +8,9 @@ Your configuration applies to existing history as well as future activity.
 
 - [`ed attention rules export`](./export.md)
 - [`ed attention rules import`](./import.md)
+- [`ed attention rules add`](./add.md)
+- [`ed attention rules edit`](./edit.md)
+- [`ed attention rules remove`](./remove.md)
 
 ## Where to go next
 

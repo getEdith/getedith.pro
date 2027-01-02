@@ -27,8 +27,8 @@ Sign-in belongs to an account, not to the provider: see
 
 | Verb | What it does |
 | --- | --- |
-| `ls` | The agents you added |
-| `add <id>` | Add your own agent under a short id. Needs `--yes` |
+| `ls` | The agents you added, with the names of their variables but never the values |
+| `add [<id>]` | Add your own agent. Without an id, one is made from `--label`. Needs `--yes` |
 | `rm <id>` | Remove an agent you added. Needs `--yes` |
 
 ## `custom add` options
@@ -39,6 +39,7 @@ Sign-in belongs to an account, not to the provider: see
 | `--label <name>` | The name Crew shows. Default: the id |
 | `--arg <arg>` | An argument for the program. Repeat for more. Write one that starts with `-` as `--arg=--acp` |
 | `--env KEY=VALUE` | An environment variable for the agent. Repeat for more |
+| `--home-variable <name>` | The variable that holds the agent's home folder. Default: `HOME` |
 
 The agent has to speak the Agent Client Protocol. Without `--yes`, `install`,
 `custom add` and `custom rm` only show what they would do.

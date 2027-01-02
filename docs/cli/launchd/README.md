@@ -12,5 +12,7 @@
 | [`ed launchd kickstart`](./kickstart.md) | Previews running one of your agents now, or does it with `--yes`. |
 | [`ed launchd disable`](./disable.md) | Previews turning one of your agents off, or does it with `--yes`. |
 | [`ed launchd enable`](./enable.md) | Previews turning one of your agents back on, or does it with `--yes`. |
+| [`ed launchd load`](./load.md) | Previews loading one of your agents, or does it with `--yes`. |
+| [`ed launchd unload`](./unload.md) | Previews unloading one of your agents, or does it with `--yes`. |
 
 Only agents in your own `~/Library/LaunchAgents` folder can be changed. Agents and daemons in `/Library`, jobs registered by apps, cron lines, jobs that come with macOS and Edith's own jobs are read only. Login items and the background items apps register with macOS are listed by `sfltool dumpbtm`, which needs an administrator, so they are not shown.

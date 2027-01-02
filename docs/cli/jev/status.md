@@ -24,6 +24,7 @@ until the key changes, so a bad key never turns into a stream of failing calls.
 {
   "configured": true,
   "decisions": 12,
+  "features": [{ "title": "Docs Ask", "detail": "The Docs page picks the command that handles a plain-language request." }],
   "key": "ending 4dc2",
   "medianMs": 96,
   "models": ["jev-latest", "jev-preview"],

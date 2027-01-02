@@ -20,6 +20,11 @@ expansion and Import Espanso matches actions in Bifrost.
 | `ed longhand off` | Pauses expansion and removes the keyboard event tap. |
 | `ed longhand ls` | Lists the Bifrost snippet keywords that expand. |
 | `ed longhand import` | Imports Espanso match files into Bifrost snippets. |
+| `ed longhand exclude <app>` | Never expands in an app, given by its bundle identifier. |
+| `ed longhand allow <app>` | Takes an app off the exclude list. |
+| `ed longhand choose [folder]` | Lists the folders and match files to choose from. |
+| `ed longhand apps` | Lists the installed apps to choose from. |
+| `ed longhand icon <app>` | Reads the icon of an app as a small picture. |
 
 ## Commands
 
@@ -64,7 +69,7 @@ returns `{"state": ..., "espansoFolders": [...]}`, where `state` has
 - `on` prints the missing permission when Input Monitoring or Accessibility is
   not allowed; the keyboard is watched only once both are.
 - Keywords never expand in password fields, while secure input is on, in
-  password managers or in apps you exclude on the page.
+  password managers or in apps you exclude.
 
 ## Where to go next
 

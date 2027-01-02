@@ -5,7 +5,11 @@
 [The `ed` command line](../README.md)
 
 ```bash
-ed code-stats report [--range 30d|90d|1y|all] [--json]
+ed code-stats report [--range <range>] [--json]
 ```
+
+`--range` accepts `30d`, `90d`, `1y`, `all`, the names of the date menu such as
+`thisWeek`, `last14` or `lastMonth`, `month:2026-03` and
+`custom:2026-03-01~2026-03-09`.
 
 Prints the report the last refresh stored for the range, 30 days by default: commits, lines authored and deleted, active days, current and longest streak, repositories touched, momentum against the previous period of the same length, and the top languages. `--json` prints the whole report, including the daily, weekly and monthly series, per-repository and per-language totals, the weekday by hour punchcard and the top days. Exits 3 when no refresh has finished yet.

@@ -8,7 +8,7 @@ ed clipboard inspect <index> [--type <type>] [--bytes] [--json]
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `<index>` | integer, from 1 | required | The entry number, counting from 1. |
+| `<index>` | integer, from 1 | required | The entry number, counting from 1, or its id. |
 | `--type` | type identifier or number | none | Preview one representation by type identifier or by its number. |
 | `--bytes` | flag | off | Show the first bytes as hex instead of the decoded preview. |
 | `--json` | flag | off | Emit JSON on stdout. |

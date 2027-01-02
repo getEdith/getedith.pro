@@ -3,8 +3,23 @@
 [All command pages](../README.md)
 
 Project checklist reads and edits a plain-text checklist that stays editable in
-any other app. Enable `projectChecklist` and run these actions with
-`ed invoke`.
+any other app. Every command uses the file open on the Project checklist page
+unless you pass `--file`.
+
+| Command | What it does |
+| --- | --- |
+| `ed project-checklist show` | Shows the projects, tasks and notes with their line numbers. Runs by default. |
+| `ed project-checklist files` | Lists the checklists chosen on the page, the open one first. |
+| `ed project-checklist choose` | Lists the folders and checklist files you can choose. |
+| `ed project-checklist open` | Opens another checklist on the page and allows changes to it. Needs `--yes`. |
+| `ed project-checklist close` | Closes the open checklist. The file stays as it is. |
+| `ed project-checklist toggle` | Checks off the task at a line, or opens it again. Needs `--expected` with the text of that line. |
+| `ed project-checklist add` | Adds a task at the end, or under a line with `--under` and `--expected`. |
+| `ed project-checklist outstanding` | Prints the open tasks, all or under one `--project` line. |
+| `ed project-checklist archive` | Moves completed tasks to the Archive project. Needs the revision from `show --json`. |
+
+`--json` prints the same results as the actions below, which scripts can also
+run with `ed invoke`.
 
 ```sh
 ed invoke projectChecklist projectChecklist.read --json '{"path":"/tmp/plan.taskpaper"}'
@@ -21,7 +36,8 @@ to 64 KiB. A body that is not a JSON object or has a field of the wrong type,
 and a `line` or `project` below 1, fail before the file is read.
 
 `read` and `outstanding` work on any readable file. `toggle`, `add` and
-`archive` only write to files chosen on the Project checklist page: the
+`archive` only write to files chosen on the Project checklist page or opened
+with `open`: the
 extension remembers the last 20 chosen files, compared after resolving symbolic
 links, so `/tmp/plan.taskpaper` and `/private/tmp/plan.taskpaper` are the same
 file. Writing to any other file fails with "Open this file on the Project

@@ -7,7 +7,15 @@ comes before every action.
 
 [The `ed` command line](../README.md)
 
-It has no command group of its own. Every action is an operation on the running
+```
+ed power-timer status [--json]
+ed power-timer schedule <action> (--minutes <n> | --at <time> | --downloads | --pid <pid> | --cpu-below <n> [--for-minutes <n>] | --battery-below <n>) [--ignore-keep-awake] [--json]
+ed power-timer cancel [--json]
+ed power-timer now --yes [--json]
+ed power-timer processes [--search <text>] [--json]
+```
+
+Every action is also an operation on the running
 extension through [`ed invoke`](../invoke/README.md), with a JSON payload and a
 JSON result on stdout. A refused request prints its reason on stderr and exits
 non-zero, as described in [conventions](../conventions.md).

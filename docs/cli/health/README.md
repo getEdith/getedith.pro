@@ -20,6 +20,7 @@ demand when the last one is more than a few seconds old.
 | Command | What it does |
 | --- | --- |
 | `ed health status` | Prints the current readings. Runs when you type `ed health` on its own. |
+| `ed health live` | The same readings, and sampling continues every two seconds for a few seconds, like on the open page. |
 | `ed health battery` | Battery charge, maximum capacity against design capacity, cycle count, condition, temperature, power draw and time remaining. |
 | `ed health apps` | The processes with the highest energy impact, sampled for about a second. `--limit` takes 1 to 50, default 10. |
 | `ed health devices` | Connected Bluetooth devices with their battery levels, and USB devices. Reused for 30 seconds unless you pass `--refresh`. |
@@ -28,7 +29,8 @@ demand when the last one is more than a few seconds old.
 
 Every command accepts `--json` for stable JSON on stdout. History metrics are
 `cpu`, `gpu`, `memory`, `pressure`, `swap`, `cpuTemperature`,
-`gpuTemperature`, `power`, `battery` and `cores`.
+`gpuTemperature`, `power`, `battery` and `cores`, or `all` for every metric
+except `cores`.
 
 ```sh
 ed health

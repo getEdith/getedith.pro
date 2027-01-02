@@ -32,6 +32,7 @@ error.
 [
   {
     "category": "text",
+    "color": null,
     "copiedAt": "2026-08-06T23:02:21Z",
     "family": "text",
     "id": "5C2F0A1E-1B4D-4E0A-9A21-7C3B4D8E6F10",
@@ -45,6 +46,7 @@ error.
   },
   {
     "category": "image",
+    "color": null,
     "copiedAt": "2026-08-06T22:41:08Z",
     "family": "image",
     "id": "0D1A7B33-9F42-4C58-8E71-2B6A0C4F91DD",

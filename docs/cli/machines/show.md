@@ -1,7 +1,7 @@
 # `ed machines show`
 
-One machine, with live facts. It opens the shared connection, then runs three
-commands there: `uname -srm`, `uptime` and `who | head -20`.
+One machine, with live facts. It opens the shared connection, then reads its
+system, its uptime, who is signed in and how many package updates wait.
 
 ```
 ed machines show <machine> [--json]
@@ -27,18 +27,20 @@ Devbox
   auth     SSH agent
   system   Linux 7.0.0-28-generic x86_64
   uptime   22:19:53 up  9:11,  5 users,  load average: 0.19, 0.16, 0.28
+  updates  12
   session  you on seat0 since 2026-08-08 13:08 (login screen)
   session  you on tty2 since 2026-08-08 13:08 (tty2)
 ```
 
 ## `--json` shape
 
-Four keys, always all four:
+Five keys, always all five:
 
 ```json
 {
   "machine": {
     "auth": "SSH agent",
+    "clipboardSync": false,
     "connected": true,
     "controlSocket": "/Users/you/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
     "createdAt": "2026-08-06T12:11:49Z",
@@ -57,6 +59,7 @@ Four keys, always all four:
     "you on tty2 since 2026-08-08 13:08 (tty2)"
   ],
   "uname": "Linux 7.0.0-28-generic x86_64",
+  "updates": 12,
   "uptime": "22:18:08 up  9:10,  5 users,  load average: 0.07, 0.13, 0.30"
 }
 ```
@@ -64,7 +67,8 @@ Four keys, always all four:
 `machine` is the record described above. `uname` and `uptime` are the remote
 command's stdout, trimmed, and `sessions` is `who` reformatted one entry per
 line as `<user> on <tty> since <the rest of the line>`; a `who` line with fewer
-than three fields is dropped rather than guessed at.
+than three fields is dropped rather than guessed at. `updates` is null when the
+machine does not say.
 
 ## Examples
 
@@ -81,8 +85,8 @@ Nothing is written to the directory, but the command does open the shared
 connection when one is not already up, which leaves a socket behind for the next
 command.
 
-Each of the three remote commands is best effort with its own timeout: 20
-seconds for `uname`, 15 each for `uptime` and `who`. A command that fails or
+Each remote command is best effort with its own timeout: 45 seconds for the
+package updates, 20 for the others. A command that fails or
 times out contributes an empty string rather than failing the whole report,
 which is why a machine with no `who` still prints its `uname` line.
 

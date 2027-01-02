@@ -2,9 +2,9 @@
 
 [Back to `ed studio`](./README.md)
 
-Shows what a tool does, what it accepts, and every setting it takes with its
-type, default and choices. The keys it prints are what `ed studio run --set`
-expects.
+Shows the settings a Studio tool takes, with the type, default and choices of
+each, and what the tool does and accepts. The keys it prints are what
+`ed studio run --set` expects.
 
 Usage:
 

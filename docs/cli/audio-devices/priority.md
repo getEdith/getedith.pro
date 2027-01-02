@@ -12,12 +12,13 @@ disconnects, and right away when the order changes. Choosing another device by
 hand keeps until the next connect or disconnect.
 
 ```
-ed audio-devices priority [<device>...] [--input] [--json]
+ed audio-devices priority [<device>...] [--input] [--none] [--json]
 ```
 
 | Argument or option | Type / values | Default | What it does |
 | --- | --- | --- | --- |
 | `<device>...` | ids or names | none | The new order. Without devices the order is printed. |
+| `--none` | flag | off | Empties the order. |
 | `--input` | flag | off | Use the microphone order. |
 | `--json` | flag | off | Emit the status object on stdout. |
 

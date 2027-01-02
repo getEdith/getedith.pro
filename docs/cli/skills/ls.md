@@ -24,10 +24,13 @@ directories. It does not download skill files.
 
 ```json
 {
-  "agents": [{ "detected": true, "id": "cursor", "name": "Cursor" }],
+  "agents": [
+    { "detected": true, "id": "cursor", "name": "Cursor", "selected": true }
+  ],
   "skills": [
     {
       "detail": "Discover connected machines.",
+      "icon": "terminal",
       "id": "edith-remote-work",
       "name": "Edith Remote Work",
       "summary": "Your harness here. Your projects on any Edith machine."
